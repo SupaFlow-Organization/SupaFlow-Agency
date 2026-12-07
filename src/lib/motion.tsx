@@ -1,22 +1,28 @@
-import { type ReactNode } from 'react';
+import { type ReactNode, useRef } from 'react';
 import {
   motion,
   useInView,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
   type Variants,
 } from 'framer-motion';
-import { useRef } from 'react';
 
 export const springTransition = {
   type: 'spring' as const,
-  stiffness: 100,
-  damping: 20,
+  stiffness: 180,
+  damping: 24,
+  mass: 0.9,
+};
+
+export const snappyTransition = {
+  duration: 0.16,
+  ease: [0.23, 1, 0.32, 1] as const,
 };
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 14 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -29,8 +35,8 @@ export const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.05,
+      staggerChildren: 0.06,
+      delayChildren: 0.03,
     },
   },
 };
@@ -103,12 +109,14 @@ interface MagneticProps {
 
 export function Magnetic({ children, className, strength = 0.2 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 200, damping: 20 });
   const springY = useSpring(y, { stiffness: 200, damping: 20 });
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || prefersReducedMotion) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -118,7 +126,7 @@ export function Magnetic({ children, className, strength = 0.2 }: MagneticProps)
     y.set(dy * strength);
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = () => {
     x.set(0);
     y.set(0);
   };
@@ -127,8 +135,8 @@ export function Magnetic({ children, className, strength = 0.2 }: MagneticProps)
     <motion.div
       ref={ref}
       style={{ x: springX, y: springY }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className={className}
     >
       {children}
@@ -143,6 +151,7 @@ interface TiltCardProps {
 
 export function TiltCard({ children, className }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
   const springRotateX = useSpring(rotateX, { stiffness: 200, damping: 30 });
@@ -150,7 +159,8 @@ export function TiltCard({ children, className }: TiltCardProps) {
   const scale = useMotionValue(1);
   const springScale = useSpring(scale, { stiffness: 200, damping: 30 });
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || prefersReducedMotion) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -163,7 +173,7 @@ export function TiltCard({ children, className }: TiltCardProps) {
     scale.set(1.02);
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = () => {
     rotateX.set(0);
     rotateY.set(0);
     scale.set(1);
@@ -179,8 +189,8 @@ export function TiltCard({ children, className }: TiltCardProps) {
         transformPerspective: 1000,
         transformStyle: 'preserve-3d',
       }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className={className}
     >
       {children}

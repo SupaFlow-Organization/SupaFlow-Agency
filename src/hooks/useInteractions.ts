@@ -47,10 +47,10 @@ export function useCustomCursor() {
         {
           transform: `translate(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%))`,
         },
-        { duration: 200, fill: 'forwards', easing: 'ease-out' }
+        { duration: 160, fill: 'forwards', easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
       );
 
-      const target = document.elementFromPoint(e.clientX, e.clientY);
+      const target = e.target instanceof Element ? e.target : null;
       if (target) {
         const isDark = target.closest('.dark-section, .bg-ink, [class*="bg-ink"], [class*="bg-black"], [class*="bg-zinc-900"]');
         if (isDark) {
@@ -234,15 +234,36 @@ export function useStickyNav() {
   return navRef;
 }
 
+let activeLenis: InstanceType<typeof import('lenis').default> | null = null;
+
+/**
+ * Smoothly scrolls to a target element via active Lenis instance or native smooth scroll.
+ */
+export function scrollToTarget(target: HTMLElement) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (activeLenis) {
+    activeLenis.scrollTo(target, reduced ? { immediate: true } : { duration: 1.1 });
+    return;
+  }
+  target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+}
+
 /**
  * Hook for Lenis smooth scroll initialization.
  */
 export function useLenisScroll() {
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
     let lenisInstance: InstanceType<typeof import('lenis').default> | null = null;
+    let rafId = 0;
+    let cancelled = false;
 
     const initLenis = async () => {
       const { default: Lenis } = await import('lenis');
+      if (cancelled) return;
 
       // Don't initialize on touch devices < 768px
       if (window.innerWidth < 768 && matchMedia('(pointer: coarse)').matches) {
@@ -256,17 +277,24 @@ export function useLenisScroll() {
         wheelMultiplier: 1,
         touchMultiplier: 2,
       });
+      activeLenis = lenisInstance;
 
       function raf(time: number) {
+        if (cancelled) return;
         lenisInstance?.raf(time);
-        requestAnimationFrame(raf);
+        rafId = requestAnimationFrame(raf);
       }
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     };
 
     initLenis();
 
     return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      if (activeLenis === lenisInstance) {
+        activeLenis = null;
+      }
       lenisInstance?.destroy();
     };
   }, []);

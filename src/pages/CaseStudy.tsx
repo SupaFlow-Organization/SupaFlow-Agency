@@ -45,11 +45,7 @@ export default function CaseStudy() {
   ];
 
   // Determine images based on project. For ARC (id 1), use our realistic images.
-  let caseStudyImages = [
-    project.image || '',
-    '',
-    ''
-  ];
+  let caseStudyImages: string[];
 
   if (project.id === '1') {
     caseStudyImages = [
@@ -110,22 +106,16 @@ export default function CaseStudy() {
             <Reveal>
               <div className="mb-6 block w-fit">
                 <Magnetic strength={0.15}>
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} transition={springTransition}>
-                    <Button variant="secondary" size="sm" asChild className="rounded-full border-black/10 text-xs">
-                      <Link to="/case-studies">
-                        <Icon icon="solar:arrow-left-linear" width={14} className="mr-1.5" />
-                        Back to Cases
-                      </Link>
-                    </Button>
-                  </motion.div>
+                  <Button variant="secondary" size="sm" asChild className="rounded-full border-black/10 text-xs">
+                    <Link to="/case-studies">
+                      <Icon icon="solar:arrow-left-linear" width={14} className="mr-1.5" />
+                      Back to Cases
+                    </Link>
+                  </Button>
                 </Magnetic>
               </div>
 
-              <span className="font-mono text-[0.65rem] sm:text-xs text-gray-500 uppercase tracking-[0.1em]">
-                // CASE STUDY
-              </span>
-              
-              <h1 className="text-[clamp(2.5rem,4.5vw,4.25rem)] font-semibold tracking-tighter leading-[1.05] mt-2 mb-4 text-ink">
+              <h1 className="text-[clamp(2.5rem,4.5vw,4.25rem)] font-semibold tracking-tighter leading-[1.05] mb-4 text-ink">
                 {project.title}
               </h1>
               
@@ -146,23 +136,21 @@ export default function CaseStudy() {
               {/* SupaFlow Styled CTA Button */}
               <div className="block w-fit">
                 <Magnetic strength={0.15}>
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} transition={springTransition}>
-                    <Button
-                      variant="default"
-                      size="lg"
-                      className="rounded-full px-7 py-6 text-sm font-medium shadow-md group"
-                      asChild
-                    >
-                      <Link to="/book-a-call">
-                        <span>Book a free strategy call</span>
-                        <Icon
-                          icon="solar:arrow-right-up-linear"
-                          width={16}
-                          className="ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                        />
-                      </Link>
-                    </Button>
-                  </motion.div>
+                  <Button
+                    variant="default"
+                    size="lg"
+                    className="rounded-full px-7 py-6 text-sm font-medium shadow-md group"
+                    asChild
+                  >
+                    <Link to="/book-a-call">
+                      <span>Book a free strategy call</span>
+                      <Icon
+                        icon="solar:arrow-right-linear"
+                        width={16}
+                        className="ml-2 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45"
+                      />
+                    </Link>
+                  </Button>
                 </Magnetic>
               </div>
             </Reveal>
@@ -178,18 +166,14 @@ export default function CaseStudy() {
               transition={springTransition}
               className={`w-full ${project.id === '2' ? 'bg-[#0B0F17]' : project.id === '4' ? 'bg-[#E8E7E5] border border-black/5' : project.id === '5' ? 'bg-[#1C3022]' : project.id === '6' ? 'bg-[#FAF8F5] border border-black/5' : 'bg-black'} rounded-2xl sm:rounded-3xl overflow-hidden aspect-[16/9] md:aspect-[2/1] relative group cursor-pointer`}
             >
-              <motion.div
-                className="w-full h-full"
-                whileHover={{ scale: 1.04 }}
-                transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
-              >
+              <div className="w-full h-full">
                 <ImageWithSkeleton
                   src={caseStudyImages[0]}
                   alt={`${project.title} Hero`}
                   containerClassName="h-full w-full"
                   className={`w-full h-full ${isZoomOutProject ? 'object-contain p-3 sm:p-5' : 'object-cover object-top'}`}
                 />
-              </motion.div>
+              </div>
             </motion.div>
 
             {/* Bottom two smaller images */}
@@ -200,18 +184,14 @@ export default function CaseStudy() {
                 transition={{ ...springTransition, delay: 0.1 }}
                 className={`w-full ${project.id === '1' ? 'bg-[#FF5500]' : project.id === '2' ? 'bg-[#0B0F17]' : project.id === '4' ? 'bg-[#E8E7E5] border border-black/5' : project.id === '5' ? 'bg-[#1C3022]' : project.id === '6' ? 'bg-[#FAF8F5] border border-black/5' : 'bg-black'} rounded-2xl sm:rounded-3xl overflow-hidden aspect-square sm:aspect-[4/3] md:aspect-square relative group cursor-pointer`}
               >
-                <motion.div
-                  className="w-full h-full"
-                  whileHover={{ scale: 1.04 }}
-                  transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
-                >
+                <div className="w-full h-full">
                   <ImageWithSkeleton
                     src={caseStudyImages[1]}
                     alt={`${project.title} Detail`}
                     containerClassName="h-full w-full"
                     className={`w-full h-full ${isZoomOutProject ? 'object-contain p-2.5 sm:p-4' : 'object-cover object-top'}`}
                   />
-                </motion.div>
+                </div>
               </motion.div>
 
               <motion.div
@@ -220,18 +200,14 @@ export default function CaseStudy() {
                 transition={{ ...springTransition, delay: 0.2 }}
                 className={`w-full ${project.id === '1' ? 'bg-[#EAE8E1]' : project.id === '2' ? 'bg-[#0B0F17]' : project.id === '4' ? 'bg-[#E8E7E5] border border-black/5' : project.id === '5' ? 'bg-[#1C3022]' : project.id === '6' ? 'bg-[#FAF8F5] border border-black/5' : 'bg-black'} rounded-2xl sm:rounded-3xl overflow-hidden aspect-square sm:aspect-[4/3] md:aspect-square relative group cursor-pointer`}
               >
-                <motion.div
-                  className="w-full h-full"
-                  whileHover={{ scale: 1.04 }}
-                  transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
-                >
+                <div className="w-full h-full">
                   <ImageWithSkeleton
                     src={caseStudyImages[2]}
                     alt={`${project.title} UI`}
                     containerClassName="h-full w-full"
                     className={`w-full h-full ${isZoomOutProject ? 'object-contain p-2.5 sm:p-4' : 'object-cover object-top'}`}
                   />
-                </motion.div>
+                </div>
               </motion.div>
             </div>
 
@@ -244,10 +220,7 @@ export default function CaseStudy() {
       <section className="py-16 sm:py-20 border-t border-black/10 px-5 sm:px-8 lg:px-12 max-w-[82.5rem] mx-auto">
         <Reveal className="mb-8 sm:mb-10">
           <div>
-            <span className="font-mono text-[0.65rem] sm:text-xs text-gray-500 uppercase tracking-[0.1em]">
-              // MORE SELECTED WORK
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tighter text-ink mt-2">
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tighter text-ink">
               Explore other case studies.
             </h2>
           </div>
@@ -267,13 +240,9 @@ export default function CaseStudy() {
               >
                 <TiltCard className="bento-card p-3 sm:p-4 pb-6 sm:pb-8 group cursor-pointer h-full flex flex-col justify-between">
                   <div>
-                    <div className={`w-full aspect-[4/3] ${other.bgColor || 'bg-gray-100'} rounded-lg sm:rounded-xl mb-4 sm:mb-6 overflow-hidden relative`}>
+                    <div className="w-full aspect-[7/5] rounded-lg sm:rounded-xl mb-4 sm:mb-6 overflow-hidden relative border border-black/5">
                       {other.image && (
-                        <motion.div
-                          className="absolute inset-0"
-                          whileHover={{ scale: 1.05 }}
-                          transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
-                        >
+                        <div className="absolute inset-0">
                           <ImageWithSkeleton
                             src={other.image}
                             alt={other.title}
@@ -284,7 +253,7 @@ export default function CaseStudy() {
                               objectPosition: imgPosition,
                             }}
                           />
-                        </motion.div>
+                        </div>
                       )}
                     </div>
 
@@ -305,7 +274,7 @@ export default function CaseStudy() {
                         )}
                       </div>
                       <div className="text-xs font-medium hidden sm:flex items-center gap-1 shrink-0 mt-1">
-                        <Icon icon="solar:arrow-right-up-linear" width={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <Icon icon="solar:arrow-right-linear" width={16} className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45" />
                       </div>
                     </div>
                   </div>

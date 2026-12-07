@@ -28,10 +28,11 @@
     ]
   },
   "hero": {
+    "audience": "For ambitious founders & teams tired of 3-month agency timelines",
     "heading": "Launch in days.",
     "headingHighlight": "Start growing sooner.",
     "headingSuffix": "",
-    "description": "Most agencies spend months planning, revising, and delaying. SupaFlow delivers conversion-focused websites in as little as five days without compromising strategy, design, or quality so your business starts building trust from day one.",
+    "description": "Most agencies trap simple launches in months of meetings and slow revisions. We skip the fluff and launch your custom site in five days, built to earn trust and win customers right away.",
     "cta": "See our work",
     "ctaSecondary": "Book a free strategy call",
     "clientsLabel": "Trusted by ambitious businesses",
@@ -44,6 +45,31 @@
       "Luckycharm"
     ]
   },
+  "problem": {
+    "label": "02 / The Problem",
+    "heading": "Great products lose momentum behind slow, forgettable websites.",
+    "description": "You're not losing deals because your product isn't ready. You're losing them while waiting months to launch or sending traffic to a site that fails to build trust in the first five seconds.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Months stuck in agency queues",
+        "cost": "Cost: Lost leads & delayed launches",
+        "description": "Traditional agencies stretch simple launches into 10 to 14 week cycles of status meetings and slow revisions while competitors move first."
+      },
+      {
+        "number": "02",
+        "title": "Visual polish without conversion",
+        "cost": "Cost: Visitors leave without booking",
+        "description": "Templates and generic copy obscure what makes you different, so prospects bounce before understanding why they should choose you."
+      },
+      {
+        "number": "03",
+        "title": "Open-ended retainers & lock-in",
+        "cost": "Cost: Unpredictable spend & dependency",
+        "description": "Hourly billing rewards slow turnaround and leaves you waiting on external teams for routine updates after launch."
+      }
+    ]
+  },
   "marquee": [
     "LAUNCH IN 5 DAYS",
     "FIXED PROJECT PRICING",
@@ -53,7 +79,7 @@
     "MOMENTUM WINS"
   ],
   "services": {
-    "label": "01 / What We Build",
+    "label": "03 / Our Solution",
     "heading": "Designed to earn trust before your first conversation.",
     "items": [
       {
@@ -64,12 +90,12 @@
       {
         "title": "Scalable Web Applications",
         "description": "Complex platforms built without cutting corners because your business shouldn't have to rebuild in 12 months.",
-        "image": "https://cdn.dribbble.com/userupload/47738578/file/203d09173e57b55d91c6b6a9bbb06a55.png?resize=2048x1536&vertical=center"
+        "image": "https://cdn.dribbble.com/userupload/14919024/file/original-94c0142c043b25151bef5ce291fc0e1d.jpg?resize=1504x1128&vertical=center"
       },
       {
         "title": "Brand Identity Systems",
         "description": "Visual language that signals credibility so the right customers choose you before competitors get a chance.",
-        "image": "https://cdn.dribbble.com/userupload/14919024/file/original-94c0142c043b25151bef5ce291fc0e1d.jpg?resize=1504x1128&vertical=center"
+        "image": "https://cdn.dribbble.com/userupload/47738578/file/203d09173e57b55d91c6b6a9bbb06a55.png?resize=2048x1536&vertical=center"
       },
       {
         "title": "UI/UX Design",
@@ -86,48 +112,41 @@
     ]
   },
   "process": {
-    "label": "02 / How We Work",
+    "label": "06 / How It Works",
     "heading": "Zero to launch. In five days.",
     "steps": [
       {
         "number": "01",
-        "title": "Day 1 Understand",
-        "description": "We go deep on your business. Not just what you sell, why customers choose you, what makes you different, and what the website needs to do from day one.",
+        "title": "1. Align in one call",
+        "description": "Share your goals, offer, and audience in a focused 30-minute strategy call. No bloated questionnaires. We lock scope and fixed pricing upfront.",
         "hoverColor": "group-hover:text-brand-orange",
         "image": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/9bec02ad-7636-45cf-998f-29c70770cf44_3840w.webp"
       },
       {
         "number": "02",
-        "title": "Day 2 Design",
-        "description": "Before colours, we think about communication. Visitors don't buy beautiful websites, they buy confidence. Every layout decision starts there.",
+        "title": "2. Approve the direction",
+        "description": "On Day 2 we present a conversion-first layout and visual direction tailored to earn instant credibility, so nothing feels off-brand or generic.",
         "hoverColor": "group-hover:text-brand-pink",
         "image": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4d9d4218-e500-4528-97d0-07e520d1b8f4_3840w.webp"
       },
       {
         "number": "03",
-        "title": "Day 3 Build",
-        "description": "Responsive. Fast. Optimised. Our engineers bring the approved design to life with clean, production-ready code built to scale.",
+        "title": "3. We build & polish",
+        "description": "Across Days 3 and 4, our engineers ship responsive, fast, motion-refined pages while you stay focused on running your business.",
         "hoverColor": "group-hover:text-brand-purple",
-        "image": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/2bd49270-025a-44cb-b3c5-a32949c8b8c9_3840w.webp"
-      },
-      {
-        "number": "04",
-        "title": "Day 4 Polish",
-        "description": "Every animation. Every hover state. Every interaction refined. We sweat the small details so your visitors feel the quality before they read a word.",
-        "hoverColor": "group-hover:text-brand-blue",
         "image": "/images/process-polish-optimized.jpg"
       },
       {
-        "number": "05",
-        "title": "Day 5 Launch",
-        "description": "Analytics connected. SEO fundamentals in place. Everything tested, everything yours. Done and ready to earn trust from the moment it goes live.",
-        "hoverColor": "group-hover:text-brand-orange",
+        "number": "04",
+        "title": "4. Launch & own it",
+        "description": "On Day 5 analytics and SEO fundamentals are wired, tested, and deployed, with 100% of the code and assets handed directly to you.",
+        "hoverColor": "group-hover:text-brand-blue",
         "image": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/eec7d590-a415-4f84-95c7-2bd03be48662_3840w.jpg"
       }
     ]
   },
   "work": {
-    "label": "03 / Selected Work",
+    "label": "01 / Social Proof",
     "heading": "Proof of work.",
     "featured": [
       {
@@ -146,6 +165,19 @@
         "bgColor": "bg-black"
       },
       {
+        "id": "5",
+        "category": "Brand Identity, Web Design",
+        "tags": [
+          "Brand Identity",
+          "Web Design"
+        ],
+        "title": "VERDAE",
+        "description": "Sustainable botanical skincare formulation merging pure organic chemistry with serene luxury aesthetics.",
+        "offset": true,
+        "image": "/images/verdae/verdae-1.png",
+        "bgColor": "bg-[#1C3022]"
+      },
+      {
         "id": "2",
         "category": "Web Design, Development",
         "tags": [
@@ -154,7 +186,7 @@
         ],
         "title": "Elevate",
         "description": "Bring architectural projects to life with simple, elegant design spaces that put your work front and center.",
-        "offset": true,
+        "offset": false,
         "image": "/images/elevate/elevate-1.png",
         "bgColor": "bg-[#0B0F17]"
       },
@@ -167,7 +199,7 @@
         ],
         "title": "Nexus AI",
         "description": "Autonomous AI systems that eliminate repetitive operations, compress decision cycles, and compound capability over time.",
-        "offset": false,
+        "offset": true,
         "image": "/images/nexus/nexus-1.png",
         "bgColor": "bg-black"
       },
@@ -180,23 +212,10 @@
           "Development"
         ],
         "title": "Luma Studio",
-        "description": "Crafting authentic moments and visual stories blending clean minimalism with soft emotion—composed with intention.",
-        "offset": true,
+        "description": "Crafting authentic moments and visual stories blending clean minimalism with soft emotion, composed with intention.",
+        "offset": false,
         "image": "/images/elana/ev-1.png",
         "bgColor": "bg-[#E8E7E5]"
-      },
-      {
-        "id": "5",
-        "category": "Brand Identity, Web Design",
-        "tags": [
-          "Brand Identity",
-          "Web Design"
-        ],
-        "title": "VERDAE",
-        "description": "Sustainable botanical skincare formulation merging pure organic chemistry with serene luxury aesthetics.",
-        "offset": false,
-        "image": "/images/verdae/verdae-1.png",
-        "bgColor": "bg-[#1C3022]"
       },
       {
         "id": "6",
@@ -210,72 +229,6 @@
         "offset": true,
         "image": "/images/luckycharm/lucky-1.png",
         "bgColor": "bg-[#FAF8F5]"
-      }
-    ]
-  },
-  "capabilities": {
-    "label": "04 / Technology",
-    "heading": "Technology your customers never have to think about.",
-    "description": "We use Next.js, React and Vercel because they're reliable, scalable and fast, not because they're trendy. The best technology is the technology your business benefits from invisibly.",
-    "techStack": [
-      {
-        "icon": "logos:nextjs-icon",
-        "label": "Next.js"
-      },
-      {
-        "icon": "logos:react",
-        "label": "React"
-      },
-      {
-        "icon": "logos:typescript-icon",
-        "label": "TypeScript"
-      },
-      {
-        "icon": "devicon:tailwindcss",
-        "label": "Tailwind"
-      },
-      {
-        "icon": "logos:supabase-icon",
-        "label": "Supabase"
-      },
-      {
-        "icon": "logos:vercel-icon",
-        "label": "Vercel"
-      },
-      {
-        "icon": "ph:framer-logo-duotone",
-        "label": "Framer Motion",
-        "iconClass": "text-black"
-      },
-      {
-        "icon": "logos:nodejs-icon",
-        "label": "Node.js"
-      }
-    ],
-    "stats": [
-      {
-        "value": "100",
-        "suffix": "+",
-        "suffixColor": "text-brand-orange",
-        "label": "Projects Delivered"
-      },
-      {
-        "value": "10",
-        "suffix": "+",
-        "suffixColor": "text-brand-pink",
-        "label": "Countries Served"
-      },
-      {
-        "value": "40",
-        "suffix": "+",
-        "suffixColor": "text-brand-purple",
-        "label": "Happy Clients"
-      },
-      {
-        "value": "99",
-        "suffix": "%",
-        "suffixColor": "text-brand-blue",
-        "label": "Client Retention"
       }
     ]
   },
@@ -332,22 +285,53 @@
     "button": "Book your launch call",
     "secondaryButton": "Mail us"
   },
+  "faq": {
+    "label": "07 / FAQ",
+    "heading": "Questions answered before day one.",
+    "description": "Clear scope, fixed pricing, and full ownership without agency surprises.",
+    "items": [
+      {
+        "question": "How can SupaFlow launch a full website in five days without cutting corners?",
+        "answer": "Our 5-day sprint has been refined across more than 100 launches. By aligning on strategy and positioning on Day 1 and pairing senior designers directly with engineers, we eliminate months of idle back-and-forth without sacrificing craft."
+      },
+      {
+        "question": "What do I actually own once the website launches?",
+        "answer": "Everything. Upon final delivery, all custom design files, production code, and project assets belong 100% to you with zero platform lock-in or mandatory retainers."
+      },
+      {
+        "question": "How does pricing work? Are there surprise fees?",
+        "answer": "Every engagement uses fixed project pricing agreed upfront after our discovery call, so you know the exact investment and timeline before work begins."
+      },
+      {
+        "question": "What if we need revisions or a complex web application?",
+        "answer": "Included revision rounds are built directly into our Design and Polish phases. For larger platforms or custom SaaS products using React, Next.js, and Supabase, we scope clear milestones upfront with the same speed and quality bar."
+      },
+      {
+        "question": "What happens after Day 5 launch?",
+        "answer": "Analytics and SEO fundamentals are connected and tested before handover, backed by a 30-day bug-fix warranty. You can manage everything independently or bring us back whenever you're ready to expand."
+      }
+    ]
+  },
   "footer": {
     "services": [
       {
-        "label": "Premium Websites",
+        "label": "Conversion Websites",
+        "href": "/#services",
         "hoverColor": "hover:text-brand-orange"
       },
       {
-        "label": "Creative Development",
+        "label": "Brand & UI Design",
+        "href": "/#services",
         "hoverColor": "hover:text-brand-pink"
       },
       {
-        "label": "Digital Platforms",
+        "label": "Custom Web Apps",
+        "href": "/#services",
         "hoverColor": "hover:text-brand-purple"
       },
       {
-        "label": "UI/UX Design",
+        "label": "Motion & Interaction",
+        "href": "/#services",
         "hoverColor": "hover:text-brand-blue"
       }
     ],
@@ -358,30 +342,35 @@
         "hoverColor": "hover:text-brand-orange"
       },
       {
-        "label": "Process",
-        "href": "/#process",
+        "label": "Why SupaFlow",
+        "href": "/#problem",
         "hoverColor": "hover:text-brand-pink"
       },
       {
-        "label": "About",
-        "href": "/#",
+        "label": "Process",
+        "href": "/#process",
         "hoverColor": "hover:text-brand-purple"
+      },
+      {
+        "label": "FAQ",
+        "href": "/#faq",
+        "hoverColor": "hover:text-brand-blue"
       },
       {
         "label": "Contact",
         "href": "/book-a-call",
-        "hoverColor": "hover:text-brand-blue"
+        "hoverColor": "hover:text-brand-pink"
       }
     ],
     "social": [
       {
         "label": "Instagram",
-        "url": "https://www.instagram.com/supaflow.studio/",
+        "url": "https://www.instagram.com/supaflow.agency/",
         "hoverColor": "hover:text-brand-pink"
       },
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/in/supa-flow-477a72419/",
+        "url": "https://www.linkedin.com/in/supaflow-477a72419/",
         "hoverColor": "hover:text-brand-blue"
       },
       {
@@ -402,9 +391,8 @@
     "backButton": "Back to home"
   },
   "privacy": {
-    "label": "// LEGAL",
     "heading": "Privacy Policy",
-    "lastUpdated": "Last updated: July 30, 2026",
+    "lastUpdated": "Last updated: December 7, 2026",
     "intro": "At SupaFlow, we take your privacy seriously. This policy outlines how we collect, use, store, and protect your personal information when you interact with our services.",
     "sections": [
       {
@@ -446,9 +434,8 @@
     ]
   },
   "terms": {
-    "label": "// LEGAL",
     "heading": "Terms of Service",
-    "lastUpdated": "Last updated: July 30, 2026",
+    "lastUpdated": "Last updated: December 7, 2026",
     "intro": "These Terms govern your engagement with SupaFlow for digital design and development services. By commissioning work from us, you agree to the following conditions.",
     "sections": [
       {

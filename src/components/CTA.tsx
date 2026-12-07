@@ -1,7 +1,7 @@
-import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
+import { ArrowRight, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Magnetic, Reveal, springTransition } from '../lib/motion';
+import { Magnetic, Reveal } from '../lib/motion';
 import { Button } from '@/components/ui/button';
 import content from '@/data/content.json';
 
@@ -9,12 +9,29 @@ interface CTAProps {
   showGradient?: boolean;
 }
 
+const AUDIENCE_LANES = [
+  'Ambitious Founders',
+  'Seed & Series A Startups',
+  'AI & SaaS Platforms',
+  'Conversion-First Websites',
+  'Product Launches',
+  'Venture-Backed Brands',
+  'Fintech & Web3 Teams',
+  'Real Estate & Luxury',
+  'E-Commerce Flagships',
+  'Design & Creative Studios',
+  'B2B Growth Teams',
+  'Custom Web Applications',
+] as const;
+
 export default function CTA({ showGradient = false }: CTAProps) {
   const { cta, brand } = content;
 
   return (
-    <section className="relative pb-24 sm:pb-40 pt-10 sm:pt-16 flex flex-col items-center text-center bg-transparent px-5 sm:px-8 lg:px-12">
-      {/* Optional Stripe Gradient Glowing Background */}
+    <section
+      aria-labelledby="cta-heading"
+      className="relative py-20 sm:py-32 bg-transparent px-5 sm:px-8 lg:px-12 overflow-hidden"
+    >
       {showGradient && (
         <motion.div
           className="absolute inset-0 w-full h-full stripe-gradient opacity-30 blur-[80px] pointer-events-none z-0"
@@ -23,49 +40,79 @@ export default function CTA({ showGradient = false }: CTAProps) {
         />
       )}
 
-      <Reveal className="relative z-10 max-w-4xl w-full mx-auto">
-        <h2 className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold tracking-tighter leading-[1.05] mb-4 sm:mb-6 whitespace-pre-line">
-          {cta.heading}
-        </h2>
-        <p className="text-base sm:text-lg text-gray-600 mb-8 sm:mb-10 max-w-2xl mx-auto">
-          {cta.description}
-        </p>
+      {/* Split CTA with Vertical Scrolling Text Marquee (adapted from @lyanchouss/cta-with-text-marquee) */}
+      <div className="relative z-10 max-w-[82.5rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        {/* Left: Headline, Copy & Dual CTAs */}
+        <Reveal className="lg:col-span-6 flex flex-col items-start text-left">
+          <h2
+            id="cta-heading"
+            className="text-[clamp(2.25rem,4.6vw,3.85rem)] font-semibold tracking-tight leading-[1.05] text-ink mb-4 sm:mb-5 whitespace-pre-line"
+          >
+            {cta.heading}
+          </h2>
+          <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-7 sm:mb-8 max-w-xl">
+            {cta.description}
+          </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-          <Magnetic strength={0.15}>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} transition={springTransition}>
-              <Button asChild>
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <Magnetic strength={0.15}>
+              <Button className="group" asChild>
                 <Link to="/book-a-call">
-                  {cta.button} <Icon icon="solar:arrow-right-linear" width={14} />
+                  <span>{cta.button}</span>
+                  <ArrowRight className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45" />
                 </Link>
               </Button>
-            </motion.div>
-          </Magnetic>
+            </Magnetic>
 
-          <Magnetic strength={0.15}>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} transition={springTransition}>
-              <Button variant="secondary" className="ring-black/20" asChild>
+            <Magnetic strength={0.15}>
+              <Button variant="secondary" className="ring-black/20 bg-white/80" asChild>
                 <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@supaflow.in"
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${brand.email}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {cta.secondaryButton || 'Mail us'} <Icon icon="solar:letter-linear" width={14} />
+                  <span>{cta.secondaryButton || 'Mail us'}</span>
+                  <Mail aria-hidden="true" />
                 </a>
               </Button>
-            </motion.div>
-          </Magnetic>
-        </div>
+            </Magnetic>
+          </div>
 
-        <a
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@supaflow.in"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block mt-10 sm:mt-12 font-mono text-[0.6rem] sm:text-xs text-gray-400 uppercase tracking-widest hover:text-ink transition-colors"
+          <a
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${brand.email}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mt-8 font-mono text-[11px] text-gray-400 uppercase tracking-widest hover:text-ink transition-colors"
+          >
+            {brand.email}
+          </a>
+        </Reveal>
+
+        {/* Right: Vertical Scrolling Categories Marquee (desktop only) */}
+        <div
+          aria-label="Teams and categories we build for"
+          className="hidden lg:block lg:col-span-6 cta-vertical-marquee-wrap relative h-[340px] overflow-hidden select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_24%,#000_76%,transparent_100%)]"
         >
-          {brand.email}
-        </a>
-      </Reveal>
+          <div className="cta-vertical-marquee flex flex-col lg:items-end">
+            {[0, 1].map((dup) => (
+              <div
+                key={dup}
+                aria-hidden={dup === 1 || undefined}
+                className="flex flex-col gap-4 sm:gap-5 pb-4 sm:pb-5 lg:items-end"
+              >
+                {AUDIENCE_LANES.map((label) => (
+                  <div
+                    key={`${dup}-${label}`}
+                    className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-ink/85 lg:text-right"
+                  >
+                    {label}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
