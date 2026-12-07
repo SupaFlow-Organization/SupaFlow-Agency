@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Magnetic, Reveal, snappyTransition } from '../lib/motion';
+import { Magnetic, Reveal } from '../lib/motion';
 import { Button } from '@/components/ui/button';
 import content from '@/data/content.json';
 
@@ -56,37 +56,25 @@ export default function CTA({ showGradient = false }: CTAProps) {
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Magnetic strength={0.15}>
-              <motion.div
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                transition={snappyTransition}
-              >
-                <Button className="group" asChild>
-                  <Link to="/book-a-call">
-                    <span>{cta.button}</span>
-                    <ArrowRight className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45" />
-                  </Link>
-                </Button>
-              </motion.div>
+              <Button className="group" asChild>
+                <Link to="/book-a-call">
+                  <span>{cta.button}</span>
+                  <ArrowRight className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45" />
+                </Link>
+              </Button>
             </Magnetic>
 
             <Magnetic strength={0.15}>
-              <motion.div
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                transition={snappyTransition}
-              >
-                <Button variant="secondary" className="ring-black/20 bg-white/80" asChild>
-                  <a
-                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${brand.email}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>{cta.secondaryButton || 'Mail us'}</span>
-                    <Mail aria-hidden="true" />
-                  </a>
-                </Button>
-              </motion.div>
+              <Button variant="secondary" className="ring-black/20 bg-white/80" asChild>
+                <a
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${brand.email}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{cta.secondaryButton || 'Mail us'}</span>
+                  <Mail aria-hidden="true" />
+                </a>
+              </Button>
             </Magnetic>
           </div>
 

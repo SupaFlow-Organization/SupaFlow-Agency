@@ -59,7 +59,7 @@ export default function Navbar({ navRef }: NavbarProps) {
       >
         <Link
           to="/"
-          className="text-xl font-semibold tracking-tighter z-10 text-ink hover:scale-105 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
+          className="text-xl font-semibold tracking-tighter z-10 text-ink hover:opacity-80 active:scale-[0.98] transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] rounded-md"
         >
           {brand.name}<span className="text-pink-500">.</span>
         </Link>
@@ -67,33 +67,29 @@ export default function Navbar({ navRef }: NavbarProps) {
         {!isMobile && (
           <div className="flex items-center gap-8 text-sm font-medium text-gray-500 z-10">
             {navbar.menuItems.map((item) => (
-              <motion.a
+              <a
                 key={item.href}
                 href={item.href}
-                whileHover={{ y: -1 }}
-                transition={snappyTransition}
-                className="hover:text-black transition-colors duration-150"
+                className="hover:text-ink focus-visible:text-ink transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] rounded-sm"
               >
                 {item.label}
-              </motion.a>
+              </a>
             ))}
           </div>
         )}
 
         <div className="flex items-center gap-3 z-10">
           <Magnetic strength={0.12}>
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={snappyTransition}>
-              <Button className="group" asChild>
-                <Link to="/book-a-call">
-                  {navbar.cta}
-                  <Icon
-                    icon="solar:arrow-right-linear"
-                    width={14}
-                    className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45"
-                  />
-                </Link>
-              </Button>
-            </motion.div>
+            <Button className="group" asChild>
+              <Link to="/book-a-call">
+                {navbar.cta}
+                <Icon
+                  icon="solar:arrow-right-linear"
+                  width={14}
+                  className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45"
+                />
+              </Link>
+            </Button>
           </Magnetic>
 
           {isMobile && (
@@ -125,9 +121,16 @@ export default function Navbar({ navRef }: NavbarProps) {
               id="mobile-menu"
               role="menu"
               initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+              animate={{
+                height: 'auto',
+                opacity: 1,
+                transition: { duration: 0.24, ease: [0.32, 0.72, 0, 1] },
+              }}
+              exit={{
+                height: 0,
+                opacity: 0,
+                transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] },
+              }}
               className="absolute top-full left-0 w-full bg-white/98 backdrop-blur-2xl border-b border-black/5 shadow-[0_20px_60px_rgba(0,0,0,0.08)] overflow-hidden z-50"
             >
               <motion.div
@@ -136,22 +139,23 @@ export default function Navbar({ navRef }: NavbarProps) {
                 animate="visible"
                 variants={{
                   hidden: {},
-                  visible: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } },
+                  visible: { transition: { staggerChildren: 0.04, delayChildren: 0.04 } },
                 }}
               >
                 {navbar.menuItems.map((item) => (
                   <motion.a
                     key={item.href}
                     href={item.href}
+                    role="menuitem"
                     onClick={() => setMenuOpen(false)}
                     variants={{
                       hidden: { opacity: 0, x: -12 },
                       visible: { opacity: 1, x: 0 },
                     }}
                     transition={snappyTransition}
-                    className="flex items-center justify-between py-4 border-b border-black/5 last:border-b-0 group"
+                    className="flex items-center justify-between py-4 border-b border-black/5 last:border-b-0 group focus-visible:text-brand-pink rounded-md"
                   >
-                    <span className="text-lg font-medium text-ink tracking-tight group-hover:translate-x-2 transition-transform duration-300">{item.label}</span>
+                    <span className="text-lg font-medium text-ink tracking-tight transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-1.5">{item.label}</span>
                     <span className="font-mono text-[0.6rem] text-gray-400 uppercase tracking-widest">{item.num}</span>
                   </motion.a>
                 ))}

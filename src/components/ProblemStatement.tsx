@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Check, Minus } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Magnetic, Reveal, snappyTransition, springTransition } from '../lib/motion';
+import { Magnetic, Reveal, springTransition } from '../lib/motion';
 import { Button } from '@/components/ui/button';
 import content from '@/data/content.json';
 
@@ -327,19 +327,12 @@ export default function ProblemStatement() {
           </div>
 
           <Magnetic strength={0.15} className="w-full sm:w-auto shrink-0">
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              transition={snappyTransition}
-              className="w-full sm:w-auto"
-            >
-              <Button className="w-full sm:w-auto shadow-sm group" asChild>
-                <Link to="/book-a-call">
-                  <span>Book your 5-day sprint</span>
-                  <ArrowRight className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45" />
-                </Link>
-              </Button>
-            </motion.div>
+            <Button className="w-full sm:w-auto shadow-sm group" asChild>
+              <Link to="/book-a-call">
+                <span>Book your 5-day sprint</span>
+                <ArrowRight className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45" />
+              </Link>
+            </Button>
           </Magnetic>
         </div>
       </div>

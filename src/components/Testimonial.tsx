@@ -3,7 +3,7 @@ import createGlobe from 'cobe';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Quote, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Magnetic, snappyTransition, springTransition, useInView } from '../lib/motion';
+import { Magnetic, springTransition, useInView } from '../lib/motion';
 import { Button } from '@/components/ui/button';
 import content from '@/data/content.json';
 
@@ -432,21 +432,15 @@ export default function Testimonial() {
               </div>
 
               <Magnetic strength={0.15} className="inline-block">
-                <motion.div
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={snappyTransition}
+                <Button
+                  className="bg-white text-ink hover:bg-white/90 group"
+                  asChild
                 >
-                  <Button
-                    className="bg-white text-ink hover:bg-white/90 group"
-                    asChild
-                  >
-                    <Link to="/case-studies">
-                      <span>Explore case studies</span>
-                      <ArrowRight className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45" />
-                    </Link>
-                  </Button>
-                </motion.div>
+                  <Link to="/case-studies">
+                    <span>Explore case studies</span>
+                    <ArrowRight className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45" />
+                  </Link>
+                </Button>
               </Magnetic>
             </motion.div>
 
@@ -454,13 +448,13 @@ export default function Testimonial() {
             <div
               ref={cardRef}
               aria-live="polite"
-              className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-6 sm:p-8 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)]"
+              className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-5 sm:p-8 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)]"
             >
-              <div className="flex items-center justify-between gap-4 mb-5">
-                <div className="flex items-center gap-3">
-                  <Quote className="size-4 text-white/25" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-2 sm:gap-4 mb-5">
+                <div className="min-w-0 flex items-center gap-2 sm:gap-3">
+                  <Quote className="size-3.5 sm:size-4 shrink-0 text-white/25" aria-hidden="true" />
                   <span
-                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border bg-white/[0.03]"
+                    className="whitespace-nowrap px-2 sm:px-2.5 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-mono uppercase tracking-wider sm:tracking-widest border bg-white/[0.03]"
                     style={{
                       color: active.accentColor,
                       borderColor: `${active.accentColor}45`,
@@ -470,7 +464,7 @@ export default function Testimonial() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="shrink-0 flex items-center gap-1.5 sm:gap-2">
                   <button
                     type="button"
                     onClick={() => selectIndex(activeIndex - 1)}
@@ -479,7 +473,7 @@ export default function Testimonial() {
                   >
                     <ArrowLeft className="size-3.5" />
                   </button>
-                  <span className="font-mono text-[11px] text-white/50 tabular-nums px-1">
+                  <span className="whitespace-nowrap font-mono text-[11px] text-white/50 tabular-nums px-0.5 sm:px-1">
                     {activeIndex + 1} / {stories.length}
                   </span>
                   <button

@@ -16,18 +16,16 @@ export default function Privacy() {
     <div className="min-h-[100dvh] bg-surface">
       <CustomCursor />
       <nav className="fixed top-0 left-0 w-full z-40 py-4 sm:py-6 flex justify-between items-center px-5 sm:px-8 lg:px-12 backdrop-blur-xl bg-white/80 border-b border-black/5">
-        <Link to="/" className="text-xl font-semibold tracking-tighter text-ink hover:scale-105 transition-transform">
-          {brand.name}
+        <Link to="/" className="text-xl font-semibold tracking-tighter text-ink hover:opacity-80 active:scale-[0.98] transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] rounded-md">
+          {brand.name}<span className="text-pink-500">.</span>
         </Link>
         <Magnetic strength={0.15}>
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} transition={springTransition}>
-            <Button variant="secondary" asChild className="rounded-full">
-              <Link to="/">
-                <Icon icon="solar:arrow-left-linear" width={14} />
-                Back to home
-              </Link>
-            </Button>
-          </motion.div>
+          <Button variant="secondary" asChild className="rounded-full">
+            <Link to="/">
+              <Icon icon="solar:arrow-left-linear" width={14} />
+              Back to home
+            </Link>
+          </Button>
         </Magnetic>
       </nav>
 

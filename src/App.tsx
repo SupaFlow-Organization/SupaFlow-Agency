@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import GridOverlay from './components/GridOverlay';
 import CustomCursor from './components/CustomCursor';
 import Preloader from './components/Preloader';
@@ -41,7 +41,6 @@ export default function App() {
   useGlobalImagePrefetch();
 
   return (
-    <MotionConfig reducedMotion="user">
     <div>
       <AnimatePresence mode="wait">
         {isLoading && <Preloader key="preloader" onComplete={handlePreloaderComplete} />}
@@ -87,6 +86,5 @@ export default function App() {
       </main>
       <Footer />
     </div>
-    </MotionConfig>
   );
 }

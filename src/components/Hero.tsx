@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Magnetic, snappyTransition, springTransition } from '../lib/motion';
+import { Magnetic, springTransition } from '../lib/motion';
 import HeroCoreVisual from './HeroCoreVisual';
 import { Button } from '@/components/ui/button';
 import { SecondDraftText } from '@/components/ui/second-draft-text';
@@ -95,28 +95,24 @@ export default function Hero({ isLoaded = true }: { isLoaded?: boolean }) {
               }`}
             >
               <Magnetic strength={0.15} className="w-full sm:w-auto">
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={snappyTransition} className="w-full sm:w-auto">
-                  <Button size="lg" className="w-full sm:w-auto h-12 px-7 group" asChild>
-                    <Link to="/book-a-call">
-                      {hero.ctaSecondary}{' '}
-                      <Icon
-                        icon="solar:arrow-right-linear"
-                        width={16}
-                        className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45"
-                      />
-                    </Link>
-                  </Button>
-                </motion.div>
+                <Button size="lg" className="w-full sm:w-auto h-12 px-7 group" asChild>
+                  <Link to="/book-a-call">
+                    {hero.ctaSecondary}{' '}
+                    <Icon
+                      icon="solar:arrow-right-linear"
+                      width={16}
+                      className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45"
+                    />
+                  </Link>
+                </Button>
               </Magnetic>
 
               <Magnetic strength={0.15} className="w-full sm:w-auto">
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={snappyTransition} className="w-full sm:w-auto">
-                  <Button variant="secondary" size="lg" className="w-full sm:w-auto h-12 px-7 ring-black/20 bg-white/80" asChild>
-                    <a href="#work">
-                      {hero.cta}
-                    </a>
-                  </Button>
-                </motion.div>
+                <Button variant="secondary" size="lg" className="w-full sm:w-auto h-12 px-7 ring-black/20 bg-white/80" asChild>
+                  <a href="#work">
+                    {hero.cta}
+                  </a>
+                </Button>
               </Magnetic>
             </motion.div>
           </div>

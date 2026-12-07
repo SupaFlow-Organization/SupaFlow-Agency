@@ -19,6 +19,7 @@
   --color-ink-muted: #6B7280;
   --font-sans: 'Manrope', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --color-ring: rgba(255, 31, 143, 0.45);
   --radius: 0.75rem;
 }
 
@@ -100,7 +101,7 @@ body {
 
 /* Focus visible for keyboard users */
 :focus-visible {
-  outline: 2px solid var(--color-brand-blue);
+  outline: 2px solid var(--color-brand-pink);
   outline-offset: 2px;
 }
 
@@ -206,15 +207,12 @@ body {
 @keyframes gradientDrift {
   0% {
     background-position: 0% 50%;
-    filter: hue-rotate(0deg) blur(60px);
   }
   50% {
     background-position: 100% 50%;
-    filter: hue-rotate(5deg) blur(60px);
   }
   100% {
     background-position: 0% 50%;
-    filter: hue-rotate(0deg) blur(60px);
   }
 }
 
@@ -227,6 +225,7 @@ body {
     var(--color-brand-blue)
   );
   background-size: 300% 300%;
+  filter: blur(60px);
   animation: gradientDrift 20s ease infinite;
   border-radius: 50% 30% 70% 40% / 40% 60% 40% 60%;
 }

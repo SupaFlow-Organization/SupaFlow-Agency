@@ -36,21 +36,16 @@ export default function CaseStudies() {
         <Reveal className="mb-12 sm:mb-16">
           <div className="mb-8 block w-fit">
             <Magnetic strength={0.15}>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} transition={springTransition}>
-                <Button variant="secondary" size="sm" asChild className="rounded-full border-black/10">
-                  <Link to="/#work">
-                    <Icon icon="solar:arrow-left-linear" width={14} className="mr-1.5" />
-                    Back to Home
-                  </Link>
-                </Button>
-              </motion.div>
+              <Button variant="secondary" size="sm" asChild className="rounded-full border-black/10">
+                <Link to="/#work">
+                  <Icon icon="solar:arrow-left-linear" width={14} className="mr-1.5" />
+                  Back to Home
+                </Link>
+              </Button>
             </Magnetic>
           </div>
 
-          <span className="font-mono text-[0.65rem] sm:text-xs text-gray-500 uppercase tracking-[0.1em]">
-            // PROOF OF WORK
-          </span>
-          <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-semibold tracking-tighter leading-[1.05] mt-3 sm:mt-4 mb-4 sm:mb-6">
+          <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-semibold tracking-tighter leading-[1.05] mb-4 sm:mb-6">
             Case Studies.
           </h1>
           <p className="text-gray-600 max-w-2xl text-base sm:text-lg leading-relaxed">

@@ -226,12 +226,12 @@ function CodeEditor() {
   ];
 
   return (
-    <div className="relative flex-1 min-h-[180px]">
+    <div className="relative flex-1 flex flex-col justify-end pt-5">
       <div
         aria-hidden="true"
-        className="absolute right-6 bottom-2 left-6 h-36 rounded-3xl bg-pink-200/30 blur-2xl"
+        className="pointer-events-none absolute right-6 bottom-2 left-6 h-36 rounded-3xl bg-pink-200/30 blur-2xl"
       />
-      <div className="absolute right-4 -bottom-6 left-[-14px] overflow-hidden rounded-2xl border border-b-0 border-black/[0.08] bg-white shadow-[0_-8px_30px_rgba(16,24,40,0.06)]">
+      <div className="relative mr-4 ml-[-14px] overflow-hidden rounded-t-2xl border border-b-0 border-black/[0.08] bg-white shadow-[0_-8px_30px_rgba(16,24,40,0.06)]">
         <div className="flex items-center justify-between px-4 py-3 pl-6">
           <div className="flex items-center gap-4">
             <div className="flex gap-1.5">
@@ -244,7 +244,7 @@ function CodeEditor() {
           <span className="text-xs text-gray-400">React + TS</span>
         </div>
         <div className="border-t border-black/[0.06]" />
-        <pre className="overflow-hidden px-5 py-3.5 font-mono text-[12.5px] leading-6 text-ink">
+        <pre className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pl-6 pr-4 py-3 pb-4 font-mono text-[12px] sm:text-[12.5px] leading-[22px] text-ink">
           {lines.map((line, i) => (
             <div key={i} className="whitespace-pre">
               {line}

@@ -27,7 +27,7 @@ function TimelineMilestone({ step, index }: { step: ProcessStep; index: number }
       {/* Center / Left Rail Milestone Dot */}
       <span
         aria-hidden="true"
-        className={`absolute left-3 md:left-1/2 top-2 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 z-10 size-3 rounded-full ring-4 ring-white border-2 transition-all duration-300 ${
+        className={`absolute left-3 md:left-1/2 top-2 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 z-10 size-3 rounded-full ring-4 ring-white border-2 transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
           isLit
             ? 'bg-ink border-brand-pink scale-110'
             : 'bg-white border-black/25 scale-100'
@@ -59,7 +59,7 @@ function TimelineMilestone({ step, index }: { step: ProcessStep; index: number }
       <div className={isEven ? '' : 'md:order-1'}>
         <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-black/[0.08] bg-surface shadow-[0_18px_45px_-22px_rgba(16,24,40,0.18)]">
           {step.image && (
-            <div className="h-full w-full transform-gpu will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div className="h-full w-full transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.045] motion-reduce:transition-none">
               <ImageWithSkeleton
                 src={step.image}
                 alt={cleanTitle}
@@ -75,6 +75,7 @@ function TimelineMilestone({ step, index }: { step: ProcessStep; index: number }
 }
 
 export default function Process() {
+  const [lead, days] = content.process.heading.split('In five');
   const timelineRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({
@@ -99,7 +100,15 @@ export default function Process() {
             id="process-heading"
             className="text-[clamp(2.15rem,5vw,4.5rem)] font-semibold tracking-tight leading-[1.05] text-ink"
           >
-            {content.process.heading}
+            {days !== undefined ? (
+              <>
+                {lead}
+                <br className="sm:hidden" />
+                In five{days}
+              </>
+            ) : (
+              content.process.heading
+            )}
           </h2>
           <p className="mt-4 max-w-xl text-sm sm:text-base text-gray-600 leading-relaxed">
             A focused 5-day sprint designed to take you from a 30-minute kickoff call to live production code.

@@ -229,7 +229,7 @@ export function SecondDraftText({
         </span>
         {after && (
           <span
-            className={`block whitespace-nowrap mt-1.5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`block whitespace-nowrap mt-1.5 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               displayedAfter ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
             }`}
           >

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { ImageWithSkeleton } from '@/components/ui/image-with-skeleton';
-import { Reveal, TiltCard, Magnetic, snappyTransition, springTransition } from '../lib/motion';
+import { Reveal, TiltCard, Magnetic, springTransition } from '../lib/motion';
 import { getCaseStudyImages, prefetchImages } from '@/lib/prefetch';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -72,7 +72,7 @@ export default function Work() {
       className="min-h-[100svh] flex flex-col justify-center py-24 sm:py-32 bg-surface relative px-5 sm:px-8 lg:px-12"
     >
       <div className="max-w-[82.5rem] mx-auto w-full">
-        <Reveal className="mb-10 sm:mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <Reveal className="mb-8 sm:mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 sm:gap-6">
           <div>
             <h2 className="text-[clamp(2rem,5vw,4.5rem)] font-semibold tracking-tight">
               {work.heading}
@@ -83,7 +83,7 @@ export default function Work() {
           <div
             role="tablist"
             aria-label="Filter projects by discipline"
-            className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl sm:rounded-full border border-black/10 bg-white/80 p-1.5 backdrop-blur-sm self-start lg:self-auto"
+            className="inline-flex max-w-full flex-nowrap items-center gap-0.5 sm:gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-full border border-black/10 bg-white/80 p-1 sm:p-1.5 backdrop-blur-sm self-start lg:self-auto"
           >
             {FILTERS.map((filter) => {
               const isSelected = activeFilter === filter;
@@ -94,7 +94,7 @@ export default function Work() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleFilterChange(filter)}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  className={`relative shrink-0 whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
                     isSelected ? 'text-white' : 'text-ink/65 hover:text-ink'
                   }`}
                 >
@@ -198,7 +198,7 @@ export default function Work() {
                       className="flex-1 text-left flex items-baseline gap-2.5 sm:gap-3.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50 rounded-lg py-1"
                     >
                       <span
-                        className={`text-2xl sm:text-3xl tracking-tight transition-all duration-200 inline-block ${
+                        className={`text-2xl sm:text-3xl tracking-tight transition-[transform,color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] inline-block ${
                           isHighlighted
                             ? 'font-semibold text-ink translate-x-1.5'
                             : 'font-medium text-ink/40 group-hover:text-ink group-hover:translate-x-1.5'
@@ -222,7 +222,7 @@ export default function Work() {
                       to={`/case-studies/${project.id}`}
                       onMouseEnter={() => prefetchImages(getCaseStudyImages(project.id))}
                       aria-label={`Open ${project.title} case study`}
-                      className={`group/btn shrink-0 size-9 rounded-full border flex items-center justify-center transition-all duration-200 ${
+                      className={`group/btn shrink-0 size-9 rounded-full border flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50 ${
                         isSelected
                           ? 'border-ink bg-ink text-white'
                           : 'border-black/10 text-ink/50 hover:border-ink hover:text-ink opacity-70 group-hover:opacity-100'
@@ -278,23 +278,21 @@ export default function Work() {
                 Every launch ships in 5 days with full source code ownership.
               </p>
               <Magnetic strength={0.15}>
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={snappyTransition}>
-                  <Button
-                    variant="default"
-                    size="lg"
-                    className="rounded-full px-6 py-5 text-sm font-medium shadow-md group"
-                    asChild
-                  >
-                    <Link to="/case-studies">
-                      <span>View all {work.featured.length} case studies</span>
-                      <Icon
-                        icon="solar:arrow-right-linear"
-                        width={16}
-                        className="ml-2 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45"
-                      />
-                    </Link>
-                  </Button>
-                </motion.div>
+                <Button
+                  variant="default"
+                  size="lg"
+                  className="rounded-full px-6 py-5 text-sm font-medium shadow-md group"
+                  asChild
+                >
+                  <Link to="/case-studies">
+                    <span>View all {work.featured.length} case studies</span>
+                    <Icon
+                      icon="solar:arrow-right-linear"
+                      width={16}
+                      className="ml-2 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45"
+                    />
+                  </Link>
+                </Button>
               </Magnetic>
             </div>
           </div>

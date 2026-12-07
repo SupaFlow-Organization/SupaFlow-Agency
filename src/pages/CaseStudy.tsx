@@ -106,22 +106,16 @@ export default function CaseStudy() {
             <Reveal>
               <div className="mb-6 block w-fit">
                 <Magnetic strength={0.15}>
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} transition={springTransition}>
-                    <Button variant="secondary" size="sm" asChild className="rounded-full border-black/10 text-xs">
-                      <Link to="/case-studies">
-                        <Icon icon="solar:arrow-left-linear" width={14} className="mr-1.5" />
-                        Back to Cases
-                      </Link>
-                    </Button>
-                  </motion.div>
+                  <Button variant="secondary" size="sm" asChild className="rounded-full border-black/10 text-xs">
+                    <Link to="/case-studies">
+                      <Icon icon="solar:arrow-left-linear" width={14} className="mr-1.5" />
+                      Back to Cases
+                    </Link>
+                  </Button>
                 </Magnetic>
               </div>
 
-              <span className="font-mono text-[0.65rem] sm:text-xs text-gray-500 uppercase tracking-[0.1em]">
-                // CASE STUDY
-              </span>
-              
-              <h1 className="text-[clamp(2.5rem,4.5vw,4.25rem)] font-semibold tracking-tighter leading-[1.05] mt-2 mb-4 text-ink">
+              <h1 className="text-[clamp(2.5rem,4.5vw,4.25rem)] font-semibold tracking-tighter leading-[1.05] mb-4 text-ink">
                 {project.title}
               </h1>
               
@@ -142,23 +136,21 @@ export default function CaseStudy() {
               {/* SupaFlow Styled CTA Button */}
               <div className="block w-fit">
                 <Magnetic strength={0.15}>
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} transition={springTransition}>
-                    <Button
-                      variant="default"
-                      size="lg"
-                      className="rounded-full px-7 py-6 text-sm font-medium shadow-md group"
-                      asChild
-                    >
-                      <Link to="/book-a-call">
-                        <span>Book a free strategy call</span>
-                        <Icon
-                          icon="solar:arrow-right-linear"
-                          width={16}
-                          className="ml-2 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45"
-                        />
-                      </Link>
-                    </Button>
-                  </motion.div>
+                  <Button
+                    variant="default"
+                    size="lg"
+                    className="rounded-full px-7 py-6 text-sm font-medium shadow-md group"
+                    asChild
+                  >
+                    <Link to="/book-a-call">
+                      <span>Book a free strategy call</span>
+                      <Icon
+                        icon="solar:arrow-right-linear"
+                        width={16}
+                        className="ml-2 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45"
+                      />
+                    </Link>
+                  </Button>
                 </Magnetic>
               </div>
             </Reveal>
@@ -228,10 +220,7 @@ export default function CaseStudy() {
       <section className="py-16 sm:py-20 border-t border-black/10 px-5 sm:px-8 lg:px-12 max-w-[82.5rem] mx-auto">
         <Reveal className="mb-8 sm:mb-10">
           <div>
-            <span className="font-mono text-[0.65rem] sm:text-xs text-gray-500 uppercase tracking-[0.1em]">
-              // MORE SELECTED WORK
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tighter text-ink mt-2">
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tighter text-ink">
               Explore other case studies.
             </h2>
           </div>

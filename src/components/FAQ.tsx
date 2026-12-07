@@ -56,7 +56,7 @@ export default function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-fit max-w-full flex items-center gap-2.5 sm:gap-3 text-left group cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/40 rounded-2xl"
+                    className="w-fit max-w-full flex items-center gap-2.5 sm:gap-3 text-left group cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/40 rounded-2xl transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.985]"
                   >
                     <span
                       className={`relative inline-flex items-center rounded-2xl rounded-tl-sm px-4 sm:px-5 py-3 sm:py-3.5 text-sm sm:text-[15px] leading-snug tracking-tight transition-colors duration-200 ${
@@ -95,20 +95,31 @@ export default function FAQ() {
                       <motion.div
                         id={panelId}
                         initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
-                        transition={{
-                          duration: prefersReducedMotion ? 0 : 0.28,
-                          ease: [0.22, 1, 0.36, 1],
+                        animate={{
+                          opacity: 1,
+                          height: 'auto',
+                          transition: {
+                            duration: prefersReducedMotion ? 0 : 0.26,
+                            ease: [0.23, 1, 0.32, 1],
+                          },
                         }}
+                        exit={
+                          prefersReducedMotion
+                            ? undefined
+                            : {
+                                opacity: 0,
+                                height: 0,
+                                transition: { duration: 0.18, ease: [0.23, 1, 0.32, 1] },
+                              }
+                        }
                         className="overflow-hidden"
                       >
                         <motion.div
                           initial={prefersReducedMotion ? false : { y: 6, scale: 0.98 }}
                           animate={{ y: 0, scale: 1 }}
                           transition={{
-                            duration: prefersReducedMotion ? 0 : 0.25,
-                            ease: [0.22, 1, 0.36, 1],
+                            duration: prefersReducedMotion ? 0 : 0.24,
+                            ease: [0.23, 1, 0.32, 1],
                           }}
                           className="flex justify-end pt-2.5 pb-1"
                         >
