@@ -65,7 +65,6 @@ export default function CaseStudies() {
               const projectTags = project.tags || (project.category ? project.category.split(',').map((s) => s.trim()) : []);
               const imgScale = (project as { imageScale?: number }).imageScale || 1;
               const imgPosition = (project as { imagePosition?: string }).imagePosition || 'center';
-              const imgFit = (project as { imageFit?: string }).imageFit;
 
               return (
                 <motion.div
@@ -82,24 +81,20 @@ export default function CaseStudies() {
                   >
                     <TiltCard className="bento-card p-3 sm:p-4 pb-6 sm:pb-8 group cursor-pointer h-full flex flex-col justify-between">
                       <div>
-                        <div className={`w-full aspect-[4/3] ${project.bgColor || 'bg-gray-100'} rounded-lg sm:rounded-xl mb-4 sm:mb-6 overflow-hidden relative`}>
+                        <div className="w-full aspect-[7/5] rounded-lg sm:rounded-xl mb-4 sm:mb-6 overflow-hidden relative border border-black/5">
                           {project.image && (
-                            <motion.div
-                              className="absolute inset-0"
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
-                            >
+                            <div className="absolute inset-0">
                               <ImageWithSkeleton
                                 src={project.image}
                                 alt={project.title}
                                 containerClassName="h-full w-full"
-                                className={`h-full w-full ${imgFit === 'contain' ? 'object-contain p-2.5 sm:p-3.5' : 'object-cover object-top'}`}
+                                className="h-full w-full object-cover object-top"
                                 style={{
                                   transform: imgScale !== 1 ? `scale(${imgScale})` : undefined,
                                   objectPosition: imgPosition,
                                 }}
                               />
-                            </motion.div>
+                            </div>
                           )}
                         </div>
 
@@ -125,7 +120,7 @@ export default function CaseStudies() {
                             className="text-xs font-medium hidden sm:flex items-center gap-1 shrink-0 mt-1"
                           >
                             <span>View Case Study</span>
-                            <Icon icon="solar:arrow-right-up-linear" width={14} />
+                            <Icon icon="solar:arrow-right-linear" width={14} className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45" />
                           </motion.div>
                         </div>
                       </div>

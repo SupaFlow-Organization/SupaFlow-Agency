@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import GridOverlay from './components/GridOverlay';
 import CustomCursor from './components/CustomCursor';
 import Preloader from './components/Preloader';
@@ -7,13 +7,12 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 
 import Marquee from './components/Marquee';
-import Services from './components/Services';
-import WhySupaFlow from './components/WhySupaFlow';
-import Process from './components/Process';
 import Work from './components/Work';
-import Capabilities from './components/Capabilities';
 import Testimonial from './components/Testimonial';
-import FounderLetter from './components/FounderLetter';
+import ProblemStatement from './components/ProblemStatement';
+import Services from './components/Services';
+import Process from './components/Process';
+import FAQ from './components/FAQ';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
 import {
@@ -42,6 +41,7 @@ export default function App() {
   useGlobalImagePrefetch();
 
   return (
+    <MotionConfig reducedMotion="user">
     <div>
       <AnimatePresence mode="wait">
         {isLoading && <Preloader key="preloader" onComplete={handlePreloaderComplete} />}
@@ -53,17 +53,27 @@ export default function App() {
       <CustomCursor />
       <Navbar navRef={navRef} />
       <main id="main-content">
+        {/* 1. Hero */}
         <Hero isLoaded={!isLoading} />
 
+        {/* 2. Social Proof */}
         <Marquee />
-        <Services />
-        <WhySupaFlow />
-        <Process />
         <Work />
-        <Capabilities />
         <Testimonial />
-        
-        {/* Shared continuous background container for FounderLetter and CTA */}
+
+        {/* 3. Problem Statement */}
+        <ProblemStatement />
+
+        {/* 4. Solution / Value */}
+        <Services />
+
+        {/* 5. How It Works */}
+        <Process />
+
+        {/* 6. FAQ */}
+        <FAQ />
+
+        {/* 7. Final CTA */}
         <div className="relative overflow-hidden bg-surface-white">
           <motion.div
             className="absolute inset-0 w-full h-full stripe-gradient opacity-30 blur-[100px] pointer-events-none z-0"
@@ -71,12 +81,12 @@ export default function App() {
             transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
           />
           <div className="relative z-10">
-            <FounderLetter />
             <CTA />
           </div>
         </div>
       </main>
       <Footer />
     </div>
+    </MotionConfig>
   );
 }

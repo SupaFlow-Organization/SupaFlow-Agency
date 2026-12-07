@@ -47,10 +47,10 @@ export function useCustomCursor() {
         {
           transform: `translate(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%))`,
         },
-        { duration: 200, fill: 'forwards', easing: 'ease-out' }
+        { duration: 160, fill: 'forwards', easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
       );
 
-      const target = document.elementFromPoint(e.clientX, e.clientY);
+      const target = e.target instanceof Element ? e.target : null;
       if (target) {
         const isDark = target.closest('.dark-section, .bg-ink, [class*="bg-ink"], [class*="bg-black"], [class*="bg-zinc-900"]');
         if (isDark) {
@@ -240,9 +240,12 @@ export function useStickyNav() {
 export function useLenisScroll() {
   useEffect(() => {
     let lenisInstance: InstanceType<typeof import('lenis').default> | null = null;
+    let rafId = 0;
+    let cancelled = false;
 
     const initLenis = async () => {
       const { default: Lenis } = await import('lenis');
+      if (cancelled) return;
 
       // Don't initialize on touch devices < 768px
       if (window.innerWidth < 768 && matchMedia('(pointer: coarse)').matches) {
@@ -258,15 +261,18 @@ export function useLenisScroll() {
       });
 
       function raf(time: number) {
+        if (cancelled) return;
         lenisInstance?.raf(time);
-        requestAnimationFrame(raf);
+        rafId = requestAnimationFrame(raf);
       }
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     };
 
     initLenis();
 
     return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
       lenisInstance?.destroy();
     };
   }, []);

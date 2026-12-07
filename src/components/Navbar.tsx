@@ -4,7 +4,7 @@ import type { RefObject } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useMobile } from '../hooks/useMobile';
-import { Magnetic, springTransition } from '../lib/motion';
+import { Magnetic, snappyTransition, springTransition } from '../lib/motion';
 import { Button } from '@/components/ui/button';
 import content from '@/data/content.json';
 
@@ -34,12 +34,18 @@ export default function Navbar({ navRef }: NavbarProps) {
       }
     };
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('touchstart', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
     };
   }, [menuOpen, navRef]);
 
@@ -49,11 +55,11 @@ export default function Navbar({ navRef }: NavbarProps) {
         id="navbar"
         ref={navRef}
         aria-label="Main navigation"
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 sm:py-6 flex justify-between items-center px-5 sm:px-8 lg:px-12 ${menuOpen ? 'bg-white' : ''}`}
+        className={`fixed top-0 left-0 w-full z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] py-4 sm:py-6 flex justify-between items-center px-5 sm:px-8 lg:px-12 ${menuOpen ? 'bg-white' : ''}`}
       >
         <Link
           to="/"
-          className="text-xl font-semibold tracking-tighter z-10 text-ink hover:scale-105 transition-transform"
+          className="text-xl font-semibold tracking-tighter z-10 text-ink hover:scale-105 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
         >
           {brand.name}<span className="text-pink-500">.</span>
         </Link>
@@ -65,8 +71,8 @@ export default function Navbar({ navRef }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 whileHover={{ y: -1 }}
-                transition={springTransition}
-                className="hover:text-black transition-colors hover:scale-105"
+                transition={snappyTransition}
+                className="hover:text-black transition-colors duration-150"
               >
                 {item.label}
               </motion.a>
@@ -76,11 +82,15 @@ export default function Navbar({ navRef }: NavbarProps) {
 
         <div className="flex items-center gap-3 z-10">
           <Magnetic strength={0.12}>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} transition={springTransition}>
-              <Button asChild>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={snappyTransition}>
+              <Button className="group" asChild>
                 <Link to="/book-a-call">
                   {navbar.cta}
-                  <Icon icon="solar:arrow-right-linear" width={14} />
+                  <Icon
+                    icon="solar:arrow-right-linear"
+                    width={14}
+                    className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-45"
+                  />
                 </Link>
               </Button>
             </motion.div>
@@ -89,7 +99,7 @@ export default function Navbar({ navRef }: NavbarProps) {
           {isMobile && (
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-full border border-black/10 z-10"
+              className="w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-full border border-black/10 z-10 active:scale-[0.96] transition-transform duration-150 select-none"
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -117,7 +127,7 @@ export default function Navbar({ navRef }: NavbarProps) {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
               className="absolute top-full left-0 w-full bg-white/98 backdrop-blur-2xl border-b border-black/5 shadow-[0_20px_60px_rgba(0,0,0,0.08)] overflow-hidden z-50"
             >
               <motion.div
@@ -126,7 +136,7 @@ export default function Navbar({ navRef }: NavbarProps) {
                 animate="visible"
                 variants={{
                   hidden: {},
-                  visible: { transition: { staggerChildren: 0.05, delayChildren: 0.1 } },
+                  visible: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } },
                 }}
               >
                 {navbar.menuItems.map((item) => (
@@ -135,10 +145,10 @@ export default function Navbar({ navRef }: NavbarProps) {
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
                     variants={{
-                      hidden: { opacity: 0, x: -20 },
+                      hidden: { opacity: 0, x: -12 },
                       visible: { opacity: 1, x: 0 },
                     }}
-                    transition={springTransition}
+                    transition={snappyTransition}
                     className="flex items-center justify-between py-4 border-b border-black/5 last:border-b-0 group"
                   >
                     <span className="text-lg font-medium text-ink tracking-tight group-hover:translate-x-2 transition-transform duration-300">{item.label}</span>

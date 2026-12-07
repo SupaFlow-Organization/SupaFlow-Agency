@@ -56,11 +56,20 @@
   --sidebar-accent-foreground: 0 0% 10%;
   --sidebar-border: 0 0% 92%;
   --sidebar-ring: 0 0% 10%;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* ─── Base Resets ─── */
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 @media (max-width: 767px) {
@@ -142,9 +151,8 @@ body {
   border-radius: 50%;
   z-index: 999999 !important;
   opacity: 1;
-  transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1);
   pointer-events: none;
-  transition: width 0.2s, height 0.2s, background-color 0.2s, mix-blend-mode 0.2s;
+  transition: opacity 200ms var(--ease-out), background-color 200ms ease, border-color 200ms ease;
 }
 
 .cursor-dot {
@@ -234,7 +242,7 @@ body {
 .bg-grid-overlay {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 2;
   pointer-events: none;
   background-size: 6rem 6rem;
   background-image:
@@ -242,29 +250,29 @@ body {
     linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
 }
 
-/* ─── Marquee ─── */
-.marquee-container {
-  display: flex;
-  overflow: hidden;
-  user-select: none;
-  gap: 2rem;
-}
-
-.marquee-content {
-  display: flex;
-  flex-shrink: 0;
-  justify-content: space-around;
-  min-width: 100%;
-  gap: 2rem;
-  animation: scroll-x 30s linear infinite;
-}
-
-@keyframes scroll-x {
+/* ─── Infinite Ribbon Marquee ─── */
+@keyframes infinite-ribbon {
   from {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-100%);
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes infinite-ribbon-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinite-ribbon-track {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -444,7 +452,7 @@ body {
   mask-image: radial-gradient(white, black);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .bento-card:hover {
     border-color: rgba(0, 0, 0, 0.12);
     box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.03);
@@ -459,7 +467,7 @@ body {
 
 /* ─── Process Horizontal Scroll ─── */
 .horizontal-scroll-wrapper {
-  height: 400vh;
+  height: 320vh;
   position: relative;
 }
 
@@ -469,7 +477,8 @@ body {
   height: 100vh;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .horizontal-scroll-track {
@@ -513,4 +522,151 @@ body {
 .reveal-text.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ─── Hero 3D Core Stage Cards ─── */
+.hero-fade-edge {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%);
+}
+
+@media (max-width: 1023px) {
+  .hero-fade-edge {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@keyframes hero-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-float {
+  animation: hero-float 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes hero-seam-pulse {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-seam-pulse {
+  animation: hero-seam-pulse 4.8s ease-in-out infinite alternate;
+}
+
+.hero-stage-card {
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 1px 2px rgba(26, 26, 26, 0.04),
+    0 14px 32px -18px rgba(26, 26, 26, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.hero-stage-card-lit {
+  border-color: rgba(255, 31, 143, 0.35);
+  box-shadow:
+    0 1px 2px rgba(26, 26, 26, 0.04),
+    0 18px 36px -18px rgba(255, 31, 143, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* ─── Second Draft Hero Headline Animation ─── */
+@keyframes sd-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -2% 0 0);
+  }
+}
+
+@keyframes sd-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes sd-caret-out {
+  0%,
+  34%,
+  67% {
+    opacity: 1;
+  }
+  17%,
+  51%,
+  84%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.sd-pen-stroke {
+  clip-path: inset(0 100% 0 0);
+  animation: sd-draw 420ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+.sd-pen-flourish {
+  clip-path: inset(0 100% 0 0);
+  animation: sd-draw 800ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+
+.sd-caret {
+  animation: sd-blink 1.05s steps(1) infinite;
+}
+
+.sd-caret[data-typing='true'] {
+  animation: none;
+}
+
+.sd-caret[data-done='true'] {
+  animation: sd-caret-out 1.65s steps(1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-pen-stroke,
+  .sd-pen-flourish {
+    animation: none;
+    clip-path: none;
+  }
+  .sd-caret {
+    animation: none;
+  }
+}
+
+/* ─── Vertical Text Marquee (CTA) ─── */
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.cta-vertical-marquee {
+  animation: marquee-vertical 26s linear infinite;
+}
+
+.cta-vertical-marquee-wrap:hover .cta-vertical-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-vertical-marquee {
+    animation: none;
+  }
 }

@@ -26,7 +26,7 @@ export default function Book() {
       <CustomCursor />
       <nav className="fixed top-0 left-0 w-full z-40 py-4 sm:py-6 flex justify-between items-center px-5 sm:px-8 lg:px-12 backdrop-blur-xl bg-white/80 border-b border-black/5">
         <Link to="/" className="text-xl font-semibold tracking-tighter text-ink hover:scale-105 transition-transform">
-          {brand.name}
+          {brand.name}<span className="text-pink-500">.</span>
         </Link>
         <Magnetic strength={0.15}>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} transition={springTransition}>
@@ -48,10 +48,7 @@ export default function Book() {
             transition={springTransition}
             className="mb-10 sm:mb-14"
           >
-            <span className="font-mono text-[0.65rem] sm:text-xs text-gray-500 uppercase tracking-[0.1em]">
-              {book.label}
-            </span>
-            <h1 className="text-[clamp(2rem,5vw,4rem)] font-semibold tracking-tighter mt-3 sm:mt-4 max-w-[20ch]">
+            <h1 className="text-[clamp(2rem,5vw,4rem)] font-semibold tracking-tighter max-w-[20ch]">
               {book.heading}
             </h1>
             <p className="text-gray-600 leading-relaxed text-base sm:text-lg max-w-2xl mt-4">
