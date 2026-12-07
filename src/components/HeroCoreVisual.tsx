@@ -122,7 +122,7 @@ const ringPath = (rx: number) => {
 const STAGES = [
   { title: 'Strategy Call', items: ['Day 1', 'Scope', 'Fixed Price'], icon: 'strategy', side: 'right' },
   { title: 'Conversion Design', items: ['Day 2', 'Layout', 'Brand Trust'], icon: 'design', side: 'left' },
-  { title: 'SupaFlow Engine', items: ['Days 3–4', 'React', 'Motion'], side: 'right', main: true },
+  { title: 'SupaFlow Engine', items: ['Days 3 & 4', 'React', 'Motion'], side: 'right', main: true },
   { title: 'Craft & Speed', items: ['QA', 'SEO', 'Responsive'], icon: 'polish', side: 'left' },
   { title: 'Live Launch', items: ['Day 5', 'Analytics', 'Full Ownership'], icon: 'launch', side: 'right' },
 ] as const;

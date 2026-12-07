@@ -4,7 +4,7 @@ import { ImageWithSkeleton } from '@/components/ui/image-with-skeleton';
 import { Reveal, springTransition, useInView } from '../lib/motion';
 import content from '@/data/content.json';
 
-const STEP_DAYS = ['Day 01', 'Day 02', 'Days 03–04', 'Day 05'] as const;
+const STEP_DAYS = ['Day 01', 'Day 02', 'Days 03 & 04', 'Day 05'] as const;
 
 type ProcessStep = (typeof content.process.steps)[number];
 

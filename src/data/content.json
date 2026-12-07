@@ -54,7 +54,7 @@
         "number": "01",
         "title": "Months stuck in agency queues",
         "cost": "Cost: Lost leads & delayed launches",
-        "description": "Traditional agencies stretch simple launches into 10–14 week cycles of status meetings and slow revisions while competitors move first."
+        "description": "Traditional agencies stretch simple launches into 10 to 14 week cycles of status meetings and slow revisions while competitors move first."
       },
       {
         "number": "02",
@@ -118,28 +118,28 @@
       {
         "number": "01",
         "title": "1. Align in one call",
-        "description": "Share your goals, offer, and audience in a focused 30-minute strategy call. No bloated questionnaires—we lock scope and fixed pricing upfront.",
+        "description": "Share your goals, offer, and audience in a focused 30-minute strategy call. No bloated questionnaires. We lock scope and fixed pricing upfront.",
         "hoverColor": "group-hover:text-brand-orange",
         "image": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/9bec02ad-7636-45cf-998f-29c70770cf44_3840w.webp"
       },
       {
         "number": "02",
         "title": "2. Approve the direction",
-        "description": "On Day 2 we present a conversion-first layout and visual direction tailored to earn instant credibility—so nothing feels off-brand or generic.",
+        "description": "On Day 2 we present a conversion-first layout and visual direction tailored to earn instant credibility, so nothing feels off-brand or generic.",
         "hoverColor": "group-hover:text-brand-pink",
         "image": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4d9d4218-e500-4528-97d0-07e520d1b8f4_3840w.webp"
       },
       {
         "number": "03",
         "title": "3. We build & polish",
-        "description": "Across Days 3–4 our engineers ship responsive, fast, motion-refined pages while you stay focused on running your business.",
+        "description": "Across Days 3 and 4, our engineers ship responsive, fast, motion-refined pages while you stay focused on running your business.",
         "hoverColor": "group-hover:text-brand-purple",
         "image": "/images/process-polish-optimized.jpg"
       },
       {
         "number": "04",
         "title": "4. Launch & own it",
-        "description": "On Day 5 analytics and SEO fundamentals are wired, tested, and deployed—with 100% of the code and assets handed directly to you.",
+        "description": "On Day 5 analytics and SEO fundamentals are wired, tested, and deployed, with 100% of the code and assets handed directly to you.",
         "hoverColor": "group-hover:text-brand-blue",
         "image": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/eec7d590-a415-4f84-95c7-2bd03be48662_3840w.jpg"
       }
@@ -212,7 +212,7 @@
           "Development"
         ],
         "title": "Luma Studio",
-        "description": "Crafting authentic moments and visual stories blending clean minimalism with soft emotion—composed with intention.",
+        "description": "Crafting authentic moments and visual stories blending clean minimalism with soft emotion, composed with intention.",
         "offset": false,
         "image": "/images/elana/ev-1.png",
         "bgColor": "bg-[#E8E7E5]"
@@ -288,7 +288,7 @@
   "faq": {
     "label": "07 / FAQ",
     "heading": "Questions answered before day one.",
-    "description": "Clear scope, fixed pricing, and full ownership—without agency surprises.",
+    "description": "Clear scope, fixed pricing, and full ownership without agency surprises.",
     "items": [
       {
         "question": "How can SupaFlow launch a full website in five days without cutting corners?",
@@ -299,7 +299,7 @@
         "answer": "Everything. Upon final delivery, all custom design files, production code, and project assets belong 100% to you with zero platform lock-in or mandatory retainers."
       },
       {
-        "question": "How does pricing work—are there surprise fees?",
+        "question": "How does pricing work? Are there surprise fees?",
         "answer": "Every engagement uses fixed project pricing agreed upfront after our discovery call, so you know the exact investment and timeline before work begins."
       },
       {

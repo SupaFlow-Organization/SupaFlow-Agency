@@ -14,9 +14,9 @@ const SUPAFLOW_COUNTERPOINTS: Record<
 > = {
   '01': {
     title: 'Ship in five focused days',
-    badge: 'Days 1–5 delivery',
+    badge: '5-day delivery',
     description:
-      'Align on a 30-minute kickoff call, approve direction on Day 2, and launch production code by Day 5—before competitors move.',
+      'Align on a 30-minute kickoff call, approve direction on Day 2, and launch production code by Day 5 before competitors move.',
   },
   '02': {
     title: 'Built to earn instant trust',
