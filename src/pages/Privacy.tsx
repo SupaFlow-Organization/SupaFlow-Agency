@@ -37,10 +37,7 @@ export default function Privacy() {
             transition={springTransition}
             className="mb-12 sm:mb-16"
           >
-            <span className="font-mono text-[0.65rem] sm:text-xs text-gray-500 uppercase tracking-[0.1em]">
-              {privacy.label}
-            </span>
-            <h1 className="text-[clamp(2rem,5vw,4rem)] font-semibold tracking-tighter mt-3 sm:mt-4">
+            <h1 className="text-[clamp(2rem,5vw,4rem)] font-semibold tracking-tighter">
               {privacy.heading}
             </h1>
             <p className="text-gray-500 text-sm mt-4 font-mono">

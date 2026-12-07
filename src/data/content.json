@@ -382,9 +382,8 @@
     "backButton": "Back to home"
   },
   "privacy": {
-    "label": "// LEGAL",
     "heading": "Privacy Policy",
-    "lastUpdated": "Last updated: July 30, 2026",
+    "lastUpdated": "Last updated: December 7, 2026",
     "intro": "At SupaFlow, we take your privacy seriously. This policy outlines how we collect, use, store, and protect your personal information when you interact with our services.",
     "sections": [
       {
@@ -426,9 +425,8 @@
     ]
   },
   "terms": {
-    "label": "// LEGAL",
     "heading": "Terms of Service",
-    "lastUpdated": "Last updated: July 30, 2026",
+    "lastUpdated": "Last updated: December 7, 2026",
     "intro": "These Terms govern your engagement with SupaFlow for digital design and development services. By commissioning work from us, you agree to the following conditions.",
     "sections": [
       {
