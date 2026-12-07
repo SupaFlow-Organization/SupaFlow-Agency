@@ -315,19 +315,23 @@
   "footer": {
     "services": [
       {
-        "label": "Premium Websites",
+        "label": "Conversion Websites",
+        "href": "/#services",
         "hoverColor": "hover:text-brand-orange"
       },
       {
-        "label": "Creative Development",
+        "label": "Brand & UI Design",
+        "href": "/#services",
         "hoverColor": "hover:text-brand-pink"
       },
       {
-        "label": "Digital Platforms",
+        "label": "Custom Web Apps",
+        "href": "/#services",
         "hoverColor": "hover:text-brand-purple"
       },
       {
-        "label": "UI/UX Design",
+        "label": "Motion & Interaction",
+        "href": "/#services",
         "hoverColor": "hover:text-brand-blue"
       }
     ],
@@ -338,30 +342,35 @@
         "hoverColor": "hover:text-brand-orange"
       },
       {
-        "label": "Process",
-        "href": "/#process",
+        "label": "Why SupaFlow",
+        "href": "/#problem",
         "hoverColor": "hover:text-brand-pink"
       },
       {
-        "label": "About",
-        "href": "/#",
+        "label": "Process",
+        "href": "/#process",
         "hoverColor": "hover:text-brand-purple"
+      },
+      {
+        "label": "FAQ",
+        "href": "/#faq",
+        "hoverColor": "hover:text-brand-blue"
       },
       {
         "label": "Contact",
         "href": "/book-a-call",
-        "hoverColor": "hover:text-brand-blue"
+        "hoverColor": "hover:text-brand-pink"
       }
     ],
     "social": [
       {
         "label": "Instagram",
-        "url": "https://www.instagram.com/supaflow.studio/",
+        "url": "https://www.instagram.com/supaflow.agency/",
         "hoverColor": "hover:text-brand-pink"
       },
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/in/supa-flow-477a72419/",
+        "url": "https://www.linkedin.com/in/supaflow-477a72419/",
         "hoverColor": "hover:text-brand-blue"
       },
       {

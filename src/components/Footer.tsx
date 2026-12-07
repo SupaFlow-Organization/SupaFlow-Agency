@@ -35,7 +35,7 @@ export default function Footer() {
             <nav aria-label="Services" className="col-span-1 flex flex-col gap-2.5 sm:gap-3">
               <div className="font-mono text-[0.6rem] sm:text-xs text-gray-400 uppercase tracking-widest mb-1 sm:mb-2">Services</div>
               {footer.services.map((link) => (
-                <Link key={link.label} to="/#services" className={`text-sm font-medium text-gray-300 ${link.hoverColor} transition-[color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:translate-x-0.5 w-fit`}>
+                <Link key={link.label} to={link.href || '/#services'} className={`text-sm font-medium text-gray-300 ${link.hoverColor} transition-[color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:translate-x-0.5 w-fit`}>
                   {link.label}
                 </Link>
               ))}

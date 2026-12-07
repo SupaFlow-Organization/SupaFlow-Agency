@@ -2,6 +2,7 @@ import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { scrollToTarget } from './hooks/useInteractions'
 import './index.css'
 import App from './App.tsx'
 import Book from './pages/Book'
@@ -12,26 +13,19 @@ import CaseStudy from './pages/CaseStudy'
 import CaseStudies from './pages/CaseStudies'
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
     if (hash) {
-      setTimeout(() => {
+      const timer = window.setTimeout(() => {
         const element = document.getElementById(hash.replace('#', ''));
         if (element) {
-          // Temporarily disable smooth scroll to force instant jump
-          document.documentElement.style.scrollBehavior = 'auto';
-          element.scrollIntoView();
-          
-          // Restore smooth scroll behavior for normal navbar links
-          setTimeout(() => {
-            document.documentElement.style.scrollBehavior = '';
-          }, 10);
+          scrollToTarget(element);
         }
-      }, 10); // Minimal delay for DOM to mount
-    } else {
-      window.scrollTo(0, 0);
+      }, 30);
+      return () => window.clearTimeout(timer);
     }
-  }, [pathname, hash]);
+    window.scrollTo(0, 0);
+  }, [pathname, hash, key]);
   return null;
 }
 
