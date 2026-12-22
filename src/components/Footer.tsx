@@ -93,9 +93,8 @@ export default function Footer() {
         <span
           className={`${watermarkTextClass} block`}
           style={{
-            color: '#1A1A1A',
-            WebkitTextStroke: '3px rgba(255, 255, 255, 0.06)',
-            paintOrder: 'stroke fill',
+            color: 'transparent',
+            WebkitTextStroke: '1.5px rgba(255, 255, 255, 0.06)',
           }}
         >
           {brand.footerWatermark}

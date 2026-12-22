@@ -44,7 +44,7 @@ function PaneHeader({ variant }: { variant: 'agency' | 'supaflow' }) {
     >
       <span
         className={`font-mono text-[11px] uppercase tracking-[0.14em] flex items-center gap-2 ${
-          isSupaflow ? 'text-ink font-semibold' : 'text-ink/50'
+          isSupaflow ? 'text-ink font-semibold' : 'text-ink/70'
         }`}
       >
         <span
@@ -210,7 +210,7 @@ export default function ProblemStatement() {
                     ? tab.id === 'supaflow'
                       ? 'text-white'
                       : 'text-ink'
-                    : 'text-ink/55 hover:text-ink'
+                    : 'text-ink/75 hover:text-ink'
                 }`}
               >
                 {isActive && (

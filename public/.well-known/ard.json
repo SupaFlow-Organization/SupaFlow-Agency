@@ -3,7 +3,7 @@
     {
       "identifier": "urn:air:supaflow.in:web:website",
       "displayName": "SupaFlow",
-      "type": "text/markdown",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://supaflow.in/llms.txt",
       "description": "Conversion-first websites, scalable web applications, and brand identity systems launched in five focused days.",
       "representativeQueries": [

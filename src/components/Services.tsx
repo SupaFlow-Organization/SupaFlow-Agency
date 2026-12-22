@@ -136,7 +136,7 @@ function LaunchHubVisual() {
             <div className="flex size-12 items-center justify-center rounded-full border border-black/10 bg-gradient-to-b from-zinc-800 to-ink text-white shadow-[0_8px_18px_-6px_rgba(0,0,0,0.35)]">
               <Icon className="size-5 stroke-[1.75]" aria-hidden="true" />
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-gray-400">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-gray-600">
               {label}
             </span>
           </div>
@@ -210,18 +210,18 @@ function CodeEditor() {
     </>,
     <>
       {'  '}
-      <span className="text-rose-500">&lt;motion.div</span>{' '}
-      <span className="text-amber-600">layout</span>
+      <span className="text-rose-700">&lt;motion.div</span>{' '}
+      <span className="text-amber-700">layout</span>
     </>,
     <>
       {'    '}
-      <span className="text-amber-600">className</span>=
-      <span className="text-emerald-600">&quot;ship-in-5d&quot;</span>
+      <span className="text-amber-700">className</span>=
+      <span className="text-emerald-700">&quot;ship-in-5d&quot;</span>
       &gt;
     </>,
     <>
       {'  '}
-      <span className="text-rose-500">&lt;/motion.div&gt;</span>
+      <span className="text-rose-700">&lt;/motion.div&gt;</span>
     </>,
   ];
 
@@ -239,9 +239,9 @@ function CodeEditor() {
               <span className="size-2.5 rounded-full bg-amber-400" />
               <span className="size-2.5 rounded-full bg-green-400" />
             </div>
-            <span className="text-xs text-gray-400">LaunchHero.tsx</span>
+            <span className="text-xs text-gray-600">LaunchHero.tsx</span>
           </div>
-          <span className="text-xs text-gray-400">React + TS</span>
+          <span className="text-xs text-gray-600">React + TS</span>
         </div>
         <div className="border-t border-black/[0.06]" />
         <pre className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pl-6 pr-4 py-3 pb-4 font-mono text-[12px] sm:text-[12.5px] leading-[22px] text-ink">

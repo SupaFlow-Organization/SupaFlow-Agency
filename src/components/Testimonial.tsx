@@ -456,10 +456,9 @@ export default function Testimonial() {
                 <div className="min-w-0 flex items-center gap-2 sm:gap-3">
                   <Quote className="size-3.5 sm:size-4 shrink-0 text-white/25" aria-hidden="true" />
                   <span
-                    className="whitespace-nowrap px-2 sm:px-2.5 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-mono uppercase tracking-wider sm:tracking-widest border bg-white/[0.03]"
+                    className="whitespace-nowrap px-2 sm:px-2.5 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-mono uppercase tracking-wider sm:tracking-widest border bg-white/[0.06] text-white/90"
                     style={{
-                      color: active.accentColor,
-                      borderColor: `${active.accentColor}45`,
+                      borderColor: `${active.accentColor}70`,
                     }}
                   >
                     {active.metric}
@@ -475,7 +474,7 @@ export default function Testimonial() {
                   >
                     <ArrowLeft className="size-3.5" />
                   </button>
-                  <span className="whitespace-nowrap font-mono text-[11px] text-white/50 tabular-nums px-0.5 sm:px-1">
+                  <span className="whitespace-nowrap font-mono text-[11px] text-white/75 tabular-nums px-0.5 sm:px-1">
                     {activeIndex + 1} / {stories.length}
                   </span>
                   <button
@@ -545,7 +544,7 @@ export default function Testimonial() {
 
                   <div className="text-right shrink-0">
                     <div className="text-xs font-medium text-white/70">{active.loc.city}</div>
-                    <div className="font-mono text-[10px] text-white/40 uppercase">
+                    <div className="font-mono text-[10px] text-white/70 uppercase">
                       {matchedCaseStudy ? (
                         <Link
                           to={`/case-studies/${matchedCaseStudy.id}`}
