@@ -244,7 +244,7 @@
         "role": "Creative Director",
         "company": "ARC",
         "metric": "+140% Leads",
-        "avatar": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/b061f490-e132-4efb-8def-19b63c349152_1600w.png",
+        "avatar": "/images/avatars/chloe.jpg",
         "accentColor": "#FF6B35"
       },
       {
@@ -254,7 +254,7 @@
         "role": "Head of Product",
         "company": "Elevate",
         "metric": "Zero Delays",
-        "avatar": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c62627bc-d916-4071-90de-5b3aa885cbf0_1600w.jpg",
+        "avatar": "/images/avatars/julian.jpg",
         "accentColor": "#FF1F8F"
       },
       {
@@ -264,7 +264,7 @@
         "role": "Founder & CEO",
         "company": "VERDAE",
         "metric": "+210% Conv. Rate",
-        "avatar": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/7a1822f8-a919-4c21-8c72-c2b907f785f5_1600w.jpg",
+        "avatar": "/images/avatars/sophia.jpg",
         "accentColor": "#7B2CBF"
       },
       {
@@ -274,7 +274,7 @@
         "role": "Co-Founder",
         "company": "Nexus AI",
         "metric": "$2.4M Seed Raised",
-        "avatar": "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/25df7579-09f7-4c8c-bb39-18a974a980d0_1600w.webp",
+        "avatar": "/images/avatars/devon.jpg",
         "accentColor": "#3A86FF"
       }
     ]

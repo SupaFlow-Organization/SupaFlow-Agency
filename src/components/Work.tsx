@@ -173,7 +173,12 @@ export default function Work() {
           {/* RIGHT COLUMN: Interactive Project Index List + Floating Hover Preview Card */}
           <div className="lg:col-span-7 relative">
             <div className="border-t border-black/10" />
-            <ul aria-label="Featured projects list" className="divide-y divide-black/10 m-0 p-0 list-none">
+            <ul
+              aria-label="Featured projects list"
+              onMouseEnter={() => prefetchImages(showcaseProjects.map((p) => p.image))}
+              onMouseLeave={() => setHoveredId(null)}
+              className="divide-y divide-black/10 m-0 p-0 list-none"
+            >
               {filteredProjects.map((project, idx) => {
                 const isSelected = project.id === activeProject.id;
                 const isHovered = project.id === hoveredId;
@@ -186,49 +191,65 @@ export default function Work() {
                     key={project.id}
                     onMouseEnter={() => {
                       setHoveredId(project.id);
-                      prefetchImages(getCaseStudyImages(project.id));
+                      prefetchImages([project.image, ...getCaseStudyImages(project.id)]);
                     }}
-                    onMouseLeave={() => setHoveredId(null)}
                     className="group relative flex items-center justify-between gap-3 py-5 sm:py-6"
                   >
+                    {isHighlighted && (
+                      <motion.span
+                        layoutId="work-row-highlight"
+                        transition={{ type: 'spring', stiffness: 300, damping: 32, mass: 0.8 }}
+                        className="pointer-events-none absolute inset-y-1 -inset-x-3 rounded-2xl bg-black/[0.03]"
+                      />
+                    )}
                     <button
                       type="button"
                       onClick={() => selectProject(project)}
                       aria-pressed={isSelected}
-                      className="flex-1 text-left flex items-baseline gap-2.5 sm:gap-3.5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50 rounded-lg py-1"
+                      className="relative z-10 flex-1 text-left cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50 rounded-lg py-1"
                     >
-                      <span
-                        className={`text-2xl sm:text-3xl tracking-tight transition-[transform,color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] inline-block ${
-                          isHighlighted
-                            ? 'font-semibold text-ink translate-x-1.5'
-                            : 'font-medium text-ink/40 group-hover:text-ink group-hover:translate-x-1.5'
-                        }`}
+                      <motion.div
+                        animate={{
+                          x: isHighlighted ? 8 : 0,
+                          scale: isHighlighted ? 1.02 : 1,
+                        }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        style={{ transformOrigin: 'left center' }}
+                        className="flex items-baseline gap-2.5 sm:gap-3.5 will-change-transform"
                       >
-                        {project.title}
-                      </span>
-                      <span
-                        className={`font-mono text-xs transition-colors duration-200 shrink-0 ${
-                          isHighlighted ? 'text-brand-pink font-semibold' : 'text-ink/40'
-                        }`}
-                      >
-                        {formattedIndex}
-                      </span>
-                      <span className="hidden sm:inline-block text-xs text-ink/45 truncate max-w-[16ch] ml-1">
-                        {tags[0]}
-                      </span>
+                        <span
+                          className={`text-2xl sm:text-3xl font-medium tracking-tight transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isHighlighted ? 'text-ink' : 'text-ink/65 group-hover:text-ink'
+                          }`}
+                        >
+                          {project.title}
+                        </span>
+                        <span
+                          className={`font-mono text-xs transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 ${
+                            isHighlighted ? 'text-[#BE185D] font-semibold' : 'text-ink/65'
+                          }`}
+                        >
+                          {formattedIndex}
+                        </span>
+                        <span className="hidden sm:inline-block text-xs text-ink/65 truncate max-w-[16ch] ml-1">
+                          {tags[0]}
+                        </span>
+                      </motion.div>
                     </button>
 
                     <Link
                       to={`/case-studies/${project.id}`}
                       onMouseEnter={() => prefetchImages(getCaseStudyImages(project.id))}
                       aria-label={`Open ${project.title} case study`}
-                      className={`group/btn shrink-0 size-9 rounded-full border flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50 ${
+                      className={`group/btn relative z-10 shrink-0 size-9 rounded-full border flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50 ${
                         isSelected
-                          ? 'border-ink bg-ink text-white'
-                          : 'border-black/10 text-ink/50 hover:border-ink hover:text-ink opacity-70 group-hover:opacity-100'
+                          ? 'border-ink bg-ink text-white scale-105'
+                          : isHighlighted
+                            ? 'border-ink text-ink opacity-100 scale-105'
+                            : 'border-black/10 text-ink/50 hover:border-ink hover:text-ink opacity-70 group-hover:opacity-100 group-hover:scale-105'
                       }`}
                     >
-                      <ArrowRight className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-rotate-45" />
+                      <ArrowRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:-rotate-45" />
                     </Link>
                   </li>
                 );
@@ -239,25 +260,37 @@ export default function Work() {
             <AnimatePresence>
               {hoveredProject && hoveredProject.id !== activeProject.id && (
                 <motion.div
-                  key={hoveredProject.id}
-                  initial={{ opacity: 0, scale: 0.94, rotate: -3 }}
+                  key="work-hover-preview"
+                  initial={{
+                    opacity: 0,
+                    scale: 0.9,
+                    rotate: -1.5,
+                    y: Math.min(hoveredIdx * 76 + 8, Math.max(0, (filteredProjects.length - 1) * 76 - 90)),
+                  }}
                   animate={{
                     opacity: 1,
                     scale: 1,
-                    rotate: -2,
-                    top: `${Math.min(hoveredIdx * 76 + 8, Math.max(0, (filteredProjects.length - 1) * 76 - 90))}px`,
+                    rotate: -1.5,
+                    y: Math.min(hoveredIdx * 76 + 8, Math.max(0, (filteredProjects.length - 1) * 76 - 90)),
                   }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                  className="hidden xl:block absolute right-12 pointer-events-none z-20 w-[230px]"
+                  exit={{ opacity: 0, scale: 0.92 }}
+                  transition={{ type: 'spring', stiffness: 240, damping: 26, mass: 0.85 }}
+                  className="hidden xl:block absolute top-0 right-12 pointer-events-none z-20 w-[230px] will-change-transform"
                 >
                   <div className="rounded-2xl p-2 bg-white/95 border border-black/10 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.22)] backdrop-blur-md">
-                    <div className="w-full aspect-[7/5] rounded-xl overflow-hidden border border-black/5">
-                      <img
-                        src={hoveredProject.image}
-                        alt=""
-                        className="h-full w-full object-cover"
-                      />
+                    <div className="w-full aspect-[7/5] rounded-xl overflow-hidden border border-black/5 bg-surface relative">
+                      <AnimatePresence mode="popLayout">
+                        <motion.img
+                          key={hoveredProject.id}
+                          src={hoveredProject.image}
+                          alt=""
+                          initial={{ opacity: 0, scale: 1.05 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      </AnimatePresence>
                     </div>
                     <div className="px-1.5 pt-2 pb-1 flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-ink truncate">
