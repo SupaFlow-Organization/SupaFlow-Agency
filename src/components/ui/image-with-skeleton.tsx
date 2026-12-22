@@ -63,6 +63,8 @@ export function ImageWithSkeleton({
         ref={imgRef}
         src={src}
         alt={alt}
+        loading={props.loading ?? 'lazy'}
+        decoding={props.decoding ?? 'async'}
         className={cn(
           className,
           'transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',

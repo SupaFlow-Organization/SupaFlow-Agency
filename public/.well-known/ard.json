@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:supaflow.in:web:website",
+      "displayName": "SupaFlow",
+      "type": "text/markdown",
+      "url": "https://supaflow.in/llms.txt",
+      "description": "Conversion-first websites, scalable web applications, and brand identity systems launched in five focused days.",
+      "representativeQueries": [
+        "SupaFlow 5-day website launch",
+        "SupaFlow web design case studies",
+        "Book a strategy call with SupaFlow"
+      ],
+      "tags": ["web-design", "agency", "web-applications", "brand-identity"]
+    }
+  ]
+}

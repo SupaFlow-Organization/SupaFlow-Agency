@@ -22,9 +22,9 @@ export default function Hero({ isLoaded = true }: { isLoaded?: boolean }) {
     >
       <motion.div
         className="absolute top-[-20%] right-0 w-[65vw] h-[65vh] stripe-gradient opacity-45 blur-[70px] pointer-events-none -z-10 rotate-12 transform-gpu"
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={isLoaded ? { scale: 1, opacity: 0.45 } : { scale: 0.8, opacity: 0 }}
-        transition={{ duration: 1.2, ease: 'easeOut' }}
+        initial={{ opacity: 0 }}
+        animate={isLoaded ? { opacity: 0.45 } : { opacity: 0 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.7, ease: 'easeOut' }}
       />
 
       <div className="max-w-[82.5rem] mx-auto w-full relative z-10">
@@ -60,14 +60,15 @@ export default function Hero({ isLoaded = true }: { isLoaded?: boolean }) {
               </h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 16, filter: 'blur(4px)' }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={
                   showFollowUp
-                    ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-                    : { opacity: 0, y: 16, filter: 'blur(4px)' }
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 12 }
                 }
                 transition={{
-                  duration: prefersReducedMotion ? 0 : 0.55,
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  delay: showFollowUp && !prefersReducedMotion ? 0.06 : 0,
                   ease: REVEAL_EASE,
                 }}
                 className="text-gray-600 font-normal leading-relaxed text-base sm:text-lg max-w-xl"
@@ -77,14 +78,14 @@ export default function Hero({ isLoaded = true }: { isLoaded?: boolean }) {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 16, filter: 'blur(4px)' }}
+              initial={{ opacity: 0, y: 12 }}
               animate={
                 showFollowUp
-                  ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-                  : { opacity: 0, y: 16, filter: 'blur(4px)' }
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 12 }
               }
               transition={{
-                duration: prefersReducedMotion ? 0 : 0.55,
+                duration: prefersReducedMotion ? 0 : 0.45,
                 delay: showFollowUp && !prefersReducedMotion ? 0.14 : 0,
                 ease: REVEAL_EASE,
               }}
@@ -118,9 +119,9 @@ export default function Hero({ isLoaded = true }: { isLoaded?: boolean }) {
           {/* Interactive Isometric 3D Launch Engine */}
           <motion.div
             className="order-2 sm:order-3 lg:order-none w-full flex justify-center"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={isLoaded ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
-            transition={{ ...springTransition, delay: 0.15 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ ...springTransition, delay: 0.1 }}
           >
             <HeroCoreVisual />
           </motion.div>

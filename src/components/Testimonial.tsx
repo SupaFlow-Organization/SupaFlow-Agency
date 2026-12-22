@@ -396,6 +396,8 @@ export default function Testimonial() {
                     <img
                       src={story.avatar}
                       alt={story.author}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full rounded-full object-cover object-top"
                     />
                   </button>
@@ -526,6 +528,8 @@ export default function Testimonial() {
                     <img
                       src={active.avatar}
                       alt={active.author}
+                      loading="lazy"
+                      decoding="async"
                       className="size-10 rounded-full object-cover object-top border border-white/15 shrink-0"
                       style={{ borderColor: `${active.accentColor}80` }}
                     />
