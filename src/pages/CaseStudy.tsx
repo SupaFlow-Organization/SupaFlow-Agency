@@ -10,6 +10,7 @@ import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import CTA from '@/components/CTA';
 import { useCustomCursor, useStickyNav } from '@/hooks/useInteractions';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import { getCaseStudyImages, prefetchImages } from '@/lib/prefetch';
 import content from '@/data/content.json';
 
@@ -29,6 +30,11 @@ export default function CaseStudy() {
 
   // Find the project based on the ID, fallback to ARC (id: "1") if not found.
   const project = content.work.featured.find((p) => p.id === id) || content.work.featured[0];
+  usePageMeta({
+    title: `${project.title} Case Study | SupaFlow`,
+    description: project.description,
+    canonicalPath: `/case-studies/${project.id}`,
+  });
   const projectTags = project.tags || (project.category ? project.category.split(',').map((s) => s.trim()) : []);
 
   // Circular rotational recommendation logic for all 6 case studies

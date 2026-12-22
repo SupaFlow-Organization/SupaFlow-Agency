@@ -6,9 +6,16 @@ import { Button } from '@/components/ui/button';
 import CustomCursor from '@/components/CustomCursor';
 import Footer from '@/components/Footer';
 import { useCustomCursor } from '@/hooks/useInteractions';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import content from '@/data/content.json';
 
 export default function Terms() {
+  usePageMeta({
+    title: 'Terms of Service | SupaFlow',
+    description:
+      'Terms governing SupaFlow design and development services, project milestones, intellectual property ownership, and warranties.',
+    canonicalPath: '/terms',
+  });
   useCustomCursor();
   const { terms, brand } = content;
 

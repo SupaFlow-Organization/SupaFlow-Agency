@@ -21,11 +21,18 @@ import {
   useStickyNav,
   useLenisScroll,
 } from './hooks/useInteractions';
+import { usePageMeta } from './hooks/usePageMeta';
 import { useGlobalImagePrefetch } from './lib/prefetch';
 
 let hasLoadedInCurrentSession = false;
 
 export default function App() {
+  usePageMeta({
+    title: 'SupaFlow | Launch in Days. Start Growing Sooner.',
+    description:
+      'We launch conversion-first websites and scalable web applications in five focused days. Fixed scope, zero delays, 100% code ownership.',
+    canonicalPath: '/',
+  });
   const [isLoading, setIsLoading] = useState(() => !hasLoadedInCurrentSession);
 
   const handlePreloaderComplete = () => {

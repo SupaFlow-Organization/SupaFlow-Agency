@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /my-profile.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /my-profile.html
+
+Sitemap: https://supaflow.in/sitemap.xml

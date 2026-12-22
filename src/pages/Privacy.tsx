@@ -6,9 +6,16 @@ import { Button } from '@/components/ui/button';
 import CustomCursor from '@/components/CustomCursor';
 import Footer from '@/components/Footer';
 import { useCustomCursor } from '@/hooks/useInteractions';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import content from '@/data/content.json';
 
 export default function Privacy() {
+  usePageMeta({
+    title: 'Privacy Policy | SupaFlow',
+    description:
+      'How SupaFlow collects, uses, stores, and protects your personal information across our website and client engagements.',
+    canonicalPath: '/privacy',
+  });
   useCustomCursor();
   const { privacy, brand } = content;
 
