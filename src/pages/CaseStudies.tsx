@@ -11,6 +11,7 @@ import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import CTA from '@/components/CTA';
 import { useCustomCursor, useStickyNav } from '@/hooks/useInteractions';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import content from '@/data/content.json';
 
 const getTagVariant = (tag: string): 'orange' | 'pink' | 'purple' | 'blue' | 'secondary' => {
@@ -23,6 +24,12 @@ const getTagVariant = (tag: string): 'orange' | 'pink' | 'purple' | 'blue' | 'se
 };
 
 export default function CaseStudies() {
+  usePageMeta({
+    title: 'Case Studies | SupaFlow',
+    description:
+      'Explore SupaFlow’s portfolio of conversion-first websites, brand identity systems, and scalable web applications launched in days.',
+    canonicalPath: '/case-studies',
+  });
   const { work } = content;
   const navRef = useStickyNav();
   useCustomCursor();

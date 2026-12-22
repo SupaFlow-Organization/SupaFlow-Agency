@@ -5,9 +5,16 @@ import { springTransition, Magnetic } from '@/lib/motion';
 import { Button } from '@/components/ui/button';
 import CustomCursor from '@/components/CustomCursor';
 import { useCustomCursor } from '@/hooks/useInteractions';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import content from '@/data/content.json';
 
 export default function NotFound() {
+  usePageMeta({
+    title: 'Page Not Found | SupaFlow',
+    description: 'The requested page does not exist or has moved.',
+    canonicalPath: '/404',
+    noindex: true,
+  });
   useCustomCursor();
 
   return (

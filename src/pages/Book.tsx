@@ -8,9 +8,16 @@ import { Button } from '@/components/ui/button';
 import CustomCursor from '@/components/CustomCursor';
 import Footer from '@/components/Footer';
 import { useCustomCursor } from '@/hooks/useInteractions';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import content from '@/data/content.json';
 
 export default function Book() {
+  usePageMeta({
+    title: 'Book a Free Strategy Call | SupaFlow',
+    description:
+      'Schedule a focused 30-minute launch call with SupaFlow to map your scope, fixed pricing, and 5-day website delivery.',
+    canonicalPath: '/book-a-call',
+  });
   useCustomCursor();
   const { book, brand } = content;
 
