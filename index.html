@@ -87,6 +87,54 @@
         ]
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can SupaFlow launch a full website in five days without cutting corners?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our 5-day sprint has been refined across more than 100 launches. By aligning on strategy and positioning on Day 1 and pairing senior designers directly with engineers, we eliminate months of idle back-and-forth without sacrificing craft."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I actually own once the website launches?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Everything. Upon final delivery, all custom design files, production code, and project assets belong 100% to you with zero platform lock-in or mandatory retainers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does pricing work? Are there surprise fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every engagement uses fixed project pricing agreed upfront after our discovery call, so you know the exact investment and timeline before work begins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if we need revisions or a complex web application?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Included revision rounds are built directly into our Design and Polish phases. For larger platforms or custom SaaS products using React, Next.js, and Supabase, we scope clear milestones upfront with the same speed and quality bar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after Day 5 launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Analytics and SEO fundamentals are connected and tested before handover, backed by a 30-day bug-fix warranty. You can manage everything independently or bring us back whenever you're ready to expand."
+            }
+          }
+        ]
+      }
+    </script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0SX3RZ1J1"></script>
@@ -97,13 +145,26 @@
       gtag('config', 'G-X0SX3RZ1J1');
     </script>
 
-    <!-- Fonts -->
+    <!-- Fonts (non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Manrope:wght@400;500;600;700&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { LiquidGlassLogoReveal } from '@/components/ui/liquid-glass-logo-reveal';
 import content from '@/data/content.json';
@@ -21,78 +21,35 @@ const SUPAFLOW_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
 
 export default function Preloader({ onComplete }: PreloaderProps) {
   const prefersReducedMotion = useReducedMotion() ?? false;
-
-  // Gather all critical site images for preloading
-  const imagesToLoad = useMemo(() => {
-    const urls: string[] = [
-      ...content.services.items.map((item) => item.image).filter(Boolean),
-      ...content.work.featured.map((item) => item.image).filter(Boolean),
-      ...content.process.steps.map((step) => step.image).filter(Boolean),
-      ...content.testimonials.list.map((item) => item.avatar).filter(Boolean),
-    ];
-
-    return Array.from(new Set(urls));
-  }, []);
-
-  const [assetsLoaded, setAssetsLoaded] = useState(() => imagesToLoad.length === 0);
   const [revealDone, setRevealDone] = useState(false);
 
+  // Safety fallback in case WebGL2 reveal callback is delayed
   useEffect(() => {
-    let isCancelled = false;
-    if (imagesToLoad.length === 0) return;
+    const fallback = window.setTimeout(() => setRevealDone(true), 1400);
+    return () => window.clearTimeout(fallback);
+  }, []);
 
-    const loadSingleImage = (src: string) =>
-      new Promise<void>((resolve) => {
-        const img = new Image();
-        img.onload = async () => {
-          try {
-            if ('decode' in img) await img.decode();
-          } catch {
-            // Ignore decode error fallback
-          }
-          resolve();
-        };
-        img.onerror = () => resolve();
-        img.src = src;
-      });
-
-    Promise.all(imagesToLoad.map(loadSingleImage)).then(() => {
-      if (!isCancelled) setAssetsLoaded(true);
-    });
-
-    // Fallback timer: 10s max for extreme slow network
-    const timer = setTimeout(() => {
-      if (!isCancelled) setAssetsLoaded(true);
-    }, 10000);
-
-    return () => {
-      isCancelled = true;
-      clearTimeout(timer);
-    };
-  }, [imagesToLoad]);
-
-  // Dismiss only once both asset preloading and the liquid-glass reveal finish
   useEffect(() => {
-    if (assetsLoaded && revealDone) {
-      const doneTimer = setTimeout(() => {
-        onComplete();
-      }, prefersReducedMotion ? 150 : 220);
-      return () => clearTimeout(doneTimer);
-    }
-  }, [assetsLoaded, revealDone, prefersReducedMotion, onComplete]);
+    if (!revealDone) return;
+    const doneTimer = window.setTimeout(
+      onComplete,
+      prefersReducedMotion ? 80 : 60,
+    );
+    return () => window.clearTimeout(doneTimer);
+  }, [revealDone, prefersReducedMotion, onComplete]);
 
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.6, ease: [0.25, 1, 0.5, 1] } }}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#FAFAFC] text-ink overflow-hidden cursor-wait"
+      exit={{ opacity: 0, transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] } }}
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#FAFAFC] text-ink overflow-hidden"
     >
       <LiquidGlassLogoReveal
         svg={SUPAFLOW_LOGO_SVG}
         background="#FAFAFC"
         originalColors
         tileSize={176}
-        holdInGlass={0.85}
+        holdInGlass={0.1}
         reducedMotion={prefersReducedMotion}
         label={`${content.brand.name} logo reveal`}
         onRevealComplete={() => setRevealDone(true)}

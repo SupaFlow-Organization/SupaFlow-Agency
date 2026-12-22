@@ -1,0 +1,16 @@
+# SupaFlow
+
+> Conversion-first websites, scalable web applications, and brand identity systems launched in five focused days. Fixed scope, zero delays, 100% code ownership.
+
+## Core Pages
+
+- [Home](https://supaflow.in/): Overview of SupaFlow's 5-day launch sprint, services, process, and FAQ.
+- [Case Studies](https://supaflow.in/case-studies): Curated portfolio including ARC, Elevate, Nexus AI, Luma Studio, VERDAE, and Luckycharm.
+- [Book a Strategy Call](https://supaflow.in/book-a-call): Schedule a 30-minute launch discovery call.
+- [Privacy Policy](https://supaflow.in/privacy): Data handling, security, and privacy practices.
+- [Terms of Service](https://supaflow.in/terms): Engagement scope, milestones, IP ownership, and warranty terms.
+
+## Contact
+
+- Email: hello@supaflow.in
+- Website: https://supaflow.in/
