@@ -1,16 +1,17 @@
-import { StrictMode, useEffect } from 'react'
+import { StrictMode, Suspense, lazy, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { scrollToTarget } from './hooks/useInteractions'
 import './index.css'
 import App from './App.tsx'
-import Book from './pages/Book'
-import Privacy from './pages/Privacy'
-import Terms from './pages/Terms'
-import NotFound from './pages/NotFound'
-import CaseStudy from './pages/CaseStudy'
-import CaseStudies from './pages/CaseStudies'
+
+const Book = lazy(() => import('./pages/Book'))
+const Privacy = lazy(() => import('./pages/Privacy'))
+const Terms = lazy(() => import('./pages/Terms'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const CaseStudy = lazy(() => import('./pages/CaseStudy'))
+const CaseStudies = lazy(() => import('./pages/CaseStudies'))
 
 function ScrollToTop() {
   const { pathname, hash, key } = useLocation();
@@ -34,15 +35,17 @@ createRoot(document.getElementById('root')!).render(
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<App />} />
-          <Route path="/book-a-call" element={<Book />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/case-studies/:id" element={<CaseStudy />} />
-          <Route path="/case-studies" element={<CaseStudies />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<div className="min-h-[100dvh] bg-surface" />}>
+          <Routes>
+            <Route path="/" element={<App />} />
+            <Route path="/book-a-call" element={<Book />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/case-studies/:id" element={<CaseStudy />} />
+            <Route path="/case-studies" element={<CaseStudies />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </MotionConfig>
   </StrictMode>,
