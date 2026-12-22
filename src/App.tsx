@@ -1,8 +1,6 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import GridOverlay from './components/GridOverlay';
 import CustomCursor from './components/CustomCursor';
-import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 
@@ -22,9 +20,6 @@ import {
   useLenisScroll,
 } from './hooks/useInteractions';
 import { usePageMeta } from './hooks/usePageMeta';
-import { useGlobalImagePrefetch } from './lib/prefetch';
-
-let hasLoadedInCurrentSession = false;
 
 export default function App() {
   usePageMeta({
@@ -33,25 +28,15 @@ export default function App() {
       'We launch conversion-first websites and scalable web applications in five focused days. Fixed scope, zero delays, 100% code ownership.',
     canonicalPath: '/',
   });
-  const [isLoading, setIsLoading] = useState(() => !hasLoadedInCurrentSession);
-
-  const handlePreloaderComplete = () => {
-    hasLoadedInCurrentSession = true;
-    setIsLoading(false);
-  };
 
   const navRef = useStickyNav();
 
   useLenisScroll();
   useCustomCursor();
   useHorizontalScroll();
-  useGlobalImagePrefetch();
 
   return (
     <div>
-      <AnimatePresence mode="wait">
-        {isLoading && <Preloader key="preloader" onComplete={handlePreloaderComplete} />}
-      </AnimatePresence>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -60,7 +45,7 @@ export default function App() {
       <Navbar navRef={navRef} />
       <main id="main-content">
         {/* 1. Hero */}
-        <Hero isLoaded={!isLoading} />
+        <Hero isLoaded />
 
         {/* 2. Social Proof */}
         <Marquee />

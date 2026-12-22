@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment } from 'react';
 import { Icon } from '@iconify/react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -13,8 +13,7 @@ const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 export default function Hero({ isLoaded = true }: { isLoaded?: boolean }) {
   const { hero } = content;
   const prefersReducedMotion = useReducedMotion() ?? false;
-  const [headlineDone, setHeadlineDone] = useState(false);
-  const showFollowUp = isLoaded && (prefersReducedMotion || headlineDone);
+  const showFollowUp = isLoaded;
 
   return (
     <section
@@ -42,7 +41,6 @@ export default function Hero({ isLoaded = true }: { isLoaded?: boolean }) {
                   struckWord="months"
                   finalWord="days"
                   punctuation="."
-                  onRevealComplete={() => setHeadlineDone(true)}
                   after={
                     <>
                       <span className="text-gradient">
