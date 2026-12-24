@@ -10,6 +10,13 @@
 - [Privacy Policy](https://supaflow.in/privacy): Data handling, security, and privacy practices.
 - [Terms of Service](https://supaflow.in/terms): Engagement scope, milestones, IP ownership, and warranty terms.
 
+## Key Facts
+
+- **Model:** Fixed-scope 5-day launch sprint (Day 1 Strategy, Days 2–3 Design, Day 4 Build, Day 5 Launch).
+- **Ownership:** 100% custom source code and design asset ownership; zero platform lock-in or mandatory retainers.
+- **Tech Stack:** React, Next.js, TypeScript, Tailwind CSS, Vercel, and Supabase.
+- **Profiles:** [LinkedIn](https://www.linkedin.com/in/supaflow-477a72419/), [Instagram](https://www.instagram.com/supaflow.agency/), [X](https://x.com/SupaFlowagency)
+
 ## Contact
 
 - Email: hello@supaflow.in

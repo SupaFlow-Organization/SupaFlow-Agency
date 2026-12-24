@@ -27,7 +27,7 @@ let hasLoadedInCurrentSession = false;
 
 export default function App() {
   usePageMeta({
-    title: 'SupaFlow | Launch in Days. Start Growing Sooner.',
+    title: 'SupaFlow | Web Design & Development Agency',
     description:
       'We launch conversion-first websites and scalable web applications in five focused days. Fixed scope, zero delays, 100% code ownership.',
     canonicalPath: '/',
