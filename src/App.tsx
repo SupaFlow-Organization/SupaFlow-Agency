@@ -32,7 +32,9 @@ export default function App() {
       'We launch conversion-first websites and scalable web applications in five focused days. Fixed scope, zero delays, 100% code ownership.',
     canonicalPath: '/',
   });
-  const [isLoading, setIsLoading] = useState(() => !hasLoadedInCurrentSession);
+  const [isLoading, setIsLoading] = useState(
+    () => typeof window !== 'undefined' && !hasLoadedInCurrentSession
+  );
 
   const handlePreloaderComplete = () => {
     hasLoadedInCurrentSession = true;

@@ -1,4 +1,7 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
@@ -22,7 +25,15 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/case-studies/1", "destination": "/case-studies/arc-brand-and-web-design", "permanent": true },
+    { "source": "/case-studies/2", "destination": "/case-studies/elevate-architecture-website", "permanent": true },
+    { "source": "/case-studies/3", "destination": "/case-studies/nexus-ai-web-application", "permanent": true },
+    { "source": "/case-studies/4", "destination": "/case-studies/luma-studio-brand-website", "permanent": true },
+    { "source": "/case-studies/5", "destination": "/case-studies/verdae-skincare-brand-website", "permanent": true },
+    { "source": "/case-studies/6", "destination": "/case-studies/luckycharm-creator-platform", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|images/|.*\\.).*)", "destination": "/" }
   ]
 }

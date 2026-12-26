@@ -28,12 +28,16 @@ export default function CaseStudy() {
   const navRef = useStickyNav();
   useCustomCursor();
 
-  // Find the project based on the ID, fallback to ARC (id: "1") if not found.
-  const project = content.work.featured.find((p) => p.id === id) || content.work.featured[0];
+  // Support both descriptive slugs and legacy numeric IDs (canonicalizing to slug).
+  const project =
+    content.work.featured.find((p) => p.slug === id || p.id === id) || content.work.featured[0];
+  const testimonial = content.testimonials.list.find(
+    (t) => t.company.toLowerCase() === project.title.toLowerCase()
+  );
   usePageMeta({
     title: `${project.title} Case Study | SupaFlow`,
     description: project.description,
-    canonicalPath: `/case-studies/${project.id}`,
+    canonicalPath: `/case-studies/${project.slug}`,
   });
   const projectTags = project.tags || (project.category ? project.category.split(',').map((s) => s.trim()) : []);
 
@@ -134,13 +138,45 @@ export default function CaseStudy() {
                 ))}
               </div>
 
-              {/* Description */}
-              <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-8 max-w-md">
-                {project.description} We partnered with {project.title} to design and develop a high-converting digital experience engineered for uncompromising performance and scale.
+              {/* Description & Project Breakdown */}
+              <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-6 max-w-md">
+                {project.description}
               </p>
 
+              <div className="space-y-4 mb-6 max-w-md border-t border-black/10 pt-5 text-sm leading-relaxed">
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-gray-500 block mb-1">
+                    The Challenge
+                  </span>
+                  <p className="text-gray-700">{project.challenge}</p>
+                </div>
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-gray-500 block mb-1">
+                    The 5-Day Build
+                  </span>
+                  <p className="text-gray-700">{project.sprintBuild}</p>
+                </div>
+              </div>
+
+              {testimonial && (
+                <blockquote className="mb-6 max-w-md rounded-2xl border border-black/[0.08] bg-white p-5">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-brand-pink">
+                      Verified Outcome
+                    </span>
+                    <span className="text-xs font-semibold text-ink">{testimonial.metric}</span>
+                  </div>
+                  <p className="text-sm text-gray-700 leading-relaxed mb-3">
+                    &ldquo;{testimonial.quote}&rdquo;
+                  </p>
+                  <footer className="text-xs text-gray-500">
+                    {testimonial.author}, {testimonial.role} at {testimonial.company}
+                  </footer>
+                </blockquote>
+              )}
+
               {/* SupaFlow Styled CTA Button */}
-              <div className="block w-fit">
+              <div className="flex flex-wrap items-center gap-3">
                 <Magnetic strength={0.15}>
                   <Button
                     variant="default"
@@ -158,6 +194,14 @@ export default function CaseStudy() {
                     </Link>
                   </Button>
                 </Magnetic>
+                {project.servicePath && (
+                  <Link
+                    to={project.servicePath}
+                    className="text-sm font-medium text-ink/75 hover:text-brand-pink transition-colors underline underline-offset-4"
+                  >
+                    {project.serviceLabel}
+                  </Link>
+                )}
               </div>
             </Reveal>
           </div>
@@ -241,7 +285,7 @@ export default function CaseStudy() {
             return (
               <Link
                 key={other.id}
-                to={`/case-studies/${other.id}`}
+                to={`/case-studies/${other.slug}`}
                 onMouseEnter={() => prefetchImages(getCaseStudyImages(other.id))}
               >
                 <TiltCard className="bento-card p-3 sm:p-4 pb-6 sm:pb-8 group cursor-pointer h-full flex flex-col justify-between">

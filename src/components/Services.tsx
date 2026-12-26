@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { Compass, PenTool, Rocket, Sparkle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Reveal } from '../lib/motion';
@@ -452,7 +453,11 @@ export default function Services() {
         <div className="flex w-full flex-col gap-5">
           <div className="grid gap-5 lg:grid-cols-[1fr_1.25fr_1fr]">
             <BentoCard className="pt-8">
-              <CardTitle>Conversion-first layouts from day one</CardTitle>
+              <CardTitle>
+                <Link to="/services/saas-web-design" className="hover:text-brand-pink transition-colors">
+                  Conversion-first layouts from day one
+                </Link>
+              </CardTitle>
               <ConversionGrid />
             </BentoCard>
 
@@ -469,7 +474,11 @@ export default function Services() {
 
           <div className="grid gap-5 lg:grid-cols-3">
             <BentoCard className="min-h-[264px] pt-7">
-              <CardTitle>Full control over your code. Zero lock-in.</CardTitle>
+              <CardTitle>
+                <Link to="/services/custom-web-apps" className="hover:text-brand-pink transition-colors">
+                  Full control over your code. Zero lock-in.
+                </Link>
+              </CardTitle>
               <CodeEditor />
             </BentoCard>
 

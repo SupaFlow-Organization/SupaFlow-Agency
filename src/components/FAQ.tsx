@@ -6,8 +6,22 @@ import { Link } from 'react-router-dom';
 import { Reveal } from '../lib/motion';
 import content from '@/data/content.json';
 
-export default function FAQ() {
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface FAQProps {
+  heading?: string;
+  description?: string;
+  items?: FAQItem[];
+}
+
+export default function FAQ({ heading, description, items }: FAQProps) {
   const { faq } = content;
+  const resolvedHeading = heading ?? faq.heading;
+  const resolvedDescription = description ?? faq.description;
+  const resolvedItems = items ?? faq.items;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const prefersReducedMotion = useReducedMotion() ?? false;
 
@@ -23,10 +37,10 @@ export default function FAQ() {
             id="faq-heading"
             className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-tight leading-[1.08] text-ink"
           >
-            {faq.heading}
+            {resolvedHeading}
           </h2>
           <p className="text-sm sm:text-base text-gray-600 leading-relaxed mt-4 max-w-md">
-            {faq.description}
+            {resolvedDescription}
           </p>
           <Link
             to="/book-a-call"
@@ -45,7 +59,7 @@ export default function FAQ() {
         {/* Conversational FAQ Chat Accordion (adapted from @anshuman008/faq-chat-accordion) */}
         <div className="lg:col-span-7">
           <div className="flex flex-col gap-3">
-            {faq.items.map((item, idx) => {
+            {resolvedItems.map((item, idx) => {
               const isOpen = openIndex === idx;
               const panelId = `faq-panel-${idx}`;
 

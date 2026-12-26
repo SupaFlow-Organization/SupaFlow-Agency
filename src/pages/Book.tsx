@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
@@ -11,6 +11,12 @@ import { useCustomCursor } from '@/hooks/useInteractions';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import content from '@/data/content.json';
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 export default function Book() {
   usePageMeta({
     title: 'Book a Free Strategy Call | SupaFlow',
@@ -20,11 +26,25 @@ export default function Book() {
   });
   useCustomCursor();
   const { book, brand } = content;
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
     (async function () {
       const cal = await getCalApi({ namespace: '30min' });
       cal('ui', { theme: 'light', hideEventTypeDetails: false, layout: 'month_view' });
+      cal('on', {
+        action: 'bookingSuccessfulV2',
+        callback: () => {
+          window.gtag?.('event', 'book_call_completed', {
+            event_category: 'conversion',
+            event_label: '30min_strategy_call',
+          });
+        },
+      });
     })();
   }, []);
 
@@ -67,13 +87,15 @@ export default function Book() {
             transition={{ ...springTransition, delay: 0.15 }}
             className="w-full min-h-[700px] cursor-hide-zone"
           >
-            <Cal
-              namespace="30min"
-              calLink="supaflow-works/30min"
-              className="w-full"
-              style={{ width: '100%', height: '100%', minHeight: '700px', overflow: 'scroll' }}
-              config={{ layout: 'month_view', useSlotsViewOnSmallScreen: 'true', theme: 'light' }}
-            />
+            {mounted && (
+              <Cal
+                namespace="30min"
+                calLink="supaflow-works/30min"
+                className="w-full"
+                style={{ width: '100%', height: '100%', minHeight: '700px', overflow: 'scroll' }}
+                config={{ layout: 'month_view', useSlotsViewOnSmallScreen: 'true', theme: 'light' }}
+              />
+            )}
           </motion.div>
         </div>
       </div>

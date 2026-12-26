@@ -151,6 +151,9 @@
     "featured": [
       {
         "id": "1",
+        "slug": "arc-brand-and-web-design",
+        "servicePath": "/services/saas-web-design",
+        "serviceLabel": "SaaS & Startup Web Design",
         "category": "Brand Identity, Web Design, Development",
         "tags": [
           "Brand Identity",
@@ -159,6 +162,8 @@
         ],
         "title": "ARC",
         "description": "Hear less. Feel more. Hi-Res wireless audio with adaptive noise cancellation engineered for uncompromising sound.",
+        "challenge": "ARC needed a launch-ready brand identity and conversion-focused storefront without getting stuck in a three-month agency revision cycle.",
+        "sprintBuild": "In a focused five-day sprint, we built a custom brand system, product showcase layouts, and motion-refined responsive pages wired for instant enquiries.",
         "offset": false,
         "image": "/images/arc/arc-1.png",
         "imageFit": "contain",
@@ -166,6 +171,9 @@
       },
       {
         "id": "5",
+        "slug": "verdae-skincare-brand-website",
+        "servicePath": "/services/saas-web-design",
+        "serviceLabel": "SaaS & Startup Web Design",
         "category": "Brand Identity, Web Design",
         "tags": [
           "Brand Identity",
@@ -173,12 +181,17 @@
         ],
         "title": "VERDAE",
         "description": "Sustainable botanical skincare formulation merging pure organic chemistry with serene luxury aesthetics.",
+        "challenge": "VERDAE's previous site looked basic and failed to signal the premium positioning needed to support high-ticket brand perception.",
+        "sprintBuild": "We crafted an editorial brand identity and clean product storytelling layout designed for fast turnaround without compromising luxury polish.",
         "offset": true,
         "image": "/images/verdae/verdae-1.png",
         "bgColor": "bg-[#1C3022]"
       },
       {
         "id": "2",
+        "slug": "elevate-architecture-website",
+        "servicePath": "/services/saas-web-design",
+        "serviceLabel": "SaaS & Startup Web Design",
         "category": "Web Design, Development",
         "tags": [
           "Web Design",
@@ -186,12 +199,17 @@
         ],
         "title": "Elevate",
         "description": "Bring architectural projects to life with simple, elegant design spaces that put your work front and center.",
+        "challenge": "Elevate needed a dependable five-day build after past freelancers missed deadlines and left launch milestones unclear.",
+        "sprintBuild": "We structured transparent daily checkpoints and shipped a clean, responsive architectural showcase ahead of schedule.",
         "offset": false,
         "image": "/images/elevate/elevate-1.png",
         "bgColor": "bg-[#0B0F17]"
       },
       {
         "id": "3",
+        "slug": "nexus-ai-web-application",
+        "servicePath": "/services/custom-web-apps",
+        "serviceLabel": "Custom Web Apps & Next.js",
         "category": "Web Design, Development",
         "tags": [
           "Web Design",
@@ -199,12 +217,17 @@
         ],
         "title": "Nexus AI",
         "description": "Autonomous AI systems that eliminate repetitive operations, compress decision cycles, and compound capability over time.",
+        "challenge": "Nexus AI had complex interactive demo requirements and an immovable seed-round pitch deadline where other agencies quoted 12 weeks.",
+        "sprintBuild": "We engineered a motion-rich, conversion-first web application and product narrative in five days flat with full code ownership.",
         "offset": true,
         "image": "/images/nexus/nexus-1.png",
         "bgColor": "bg-black"
       },
       {
         "id": "4",
+        "slug": "luma-studio-brand-website",
+        "servicePath": "/services/saas-web-design",
+        "serviceLabel": "SaaS & Startup Web Design",
         "category": "Brand Identity, Web Design, Development",
         "tags": [
           "Brand Identity",
@@ -213,12 +236,17 @@
         ],
         "title": "Luma Studio",
         "description": "Crafting authentic moments and visual stories blending clean minimalism with soft emotion, composed with intention.",
+        "challenge": "Luma Studio needed a portfolio experience where visual craft and editorial restraint built immediate client confidence.",
+        "sprintBuild": "We designed and developed a minimalist brand identity and lightweight responsive showcase with deliberate pacing and typography.",
         "offset": false,
         "image": "/images/elana/ev-1.png",
         "bgColor": "bg-[#E8E7E5]"
       },
       {
         "id": "6",
+        "slug": "luckycharm-creator-platform",
+        "servicePath": "/services/custom-web-apps",
+        "serviceLabel": "Custom Web Apps & Next.js",
         "category": "Web Design, Development",
         "tags": [
           "Web Design",
@@ -226,6 +254,8 @@
         ],
         "title": "Luckycharm",
         "description": "Next-generation interactive platform empowering creators with real-time digital workspace tools and fluid motion UI.",
+        "challenge": "Luckycharm needed a responsive web application interface that made real-time creator workflows feel intuitive from the first visit.",
+        "sprintBuild": "We built modular interactive workspace views and fluid motion transitions engineered for fast performance and clean handoff.",
         "offset": true,
         "image": "/images/luckycharm/lucky-1.png",
         "bgColor": "bg-[#FAF8F5]"
@@ -315,19 +345,19 @@
   "footer": {
     "services": [
       {
-        "label": "Conversion Websites",
-        "href": "/#services",
+        "label": "SaaS & Startup Websites",
+        "href": "/services/saas-web-design",
         "hoverColor": "hover:text-brand-orange"
       },
       {
-        "label": "Brand & UI Design",
-        "href": "/#services",
-        "hoverColor": "hover:text-brand-pink"
+        "label": "Custom Web Apps",
+        "href": "/services/custom-web-apps",
+        "hoverColor": "hover:text-brand-purple"
       },
       {
-        "label": "Custom Web Apps",
-        "href": "/#services",
-        "hoverColor": "hover:text-brand-purple"
+        "label": "Brand & UI Design",
+        "href": "/case-studies",
+        "hoverColor": "hover:text-brand-pink"
       },
       {
         "label": "Motion & Interaction",
@@ -389,6 +419,164 @@
     "heading": "Let's move fast.",
     "description": "Pick a time below. We'll discuss your goals, skip the months of agency delays, and map out your 5-day launch.",
     "backButton": "Back to home"
+  },
+  "servicePages": {
+    "saas-web-design": {
+      "slug": "saas-web-design",
+      "badge": "SaaS & Startup Web Design",
+      "metaTitle": "SaaS & Startup Web Design Agency | 5-Day Launch | SupaFlow",
+      "metaDescription": "Launch a conversion-first SaaS or B2B startup website in five focused days. Fixed scope, custom React and Next.js code, and 100% ownership.",
+      "h1": "SaaS and startup websites launched in five days.",
+      "intro": "Traditional B2B agencies stretch website launches into 10 to 14 weeks of status meetings. SupaFlow pairs senior designers and engineers to ship your custom, conversion-first SaaS website in one fixed-scope five-day sprint.",
+      "highlights": [
+        { "value": "5 Days", "label": "Kickoff call to live production launch" },
+        { "value": "Fixed Scope", "label": "Agreed upfront after a 30-minute call" },
+        { "value": "100% Yours", "label": "Design files, repository, and zero retainers" }
+      ],
+      "deliverablesHeading": "What ships in your 5-day SaaS website sprint",
+      "deliverables": [
+        {
+          "day": "Day 01",
+          "title": "Positioning & Conversion Architecture",
+          "description": "Align on your ideal buyer, product differentiation, and page hierarchy in one 30-minute kickoff call so every headline answers what you do in five seconds."
+        },
+        {
+          "day": "Day 02",
+          "title": "Bespoke UI & Brand Direction",
+          "description": "Approve a conversion-first layout tailored to B2B software and startup buyers, built to win credibility with customers and investors."
+        },
+        {
+          "day": "Days 03–04",
+          "title": "Production React & Next.js Engineering",
+          "description": "Responsive, motion-refined pages engineered cleanly with TypeScript and Tailwind CSS—no bloated page builders or fragile templates."
+        },
+        {
+          "day": "Day 05",
+          "title": "SEO Fundamentals, Analytics & Handover",
+          "description": "Technical metadata, canonical tags, analytics tracking, and full repository ownership handed over with a 30-day bug-fix warranty."
+        }
+      ],
+      "comparisonHeading": "5-day sprint vs. traditional 12-week agency retainers",
+      "comparisonRows": [
+        {
+          "topic": "Time to launch",
+          "traditional": "10 to 14 weeks of queues and meetings",
+          "supaflow": "5 focused days from kickoff to production"
+        },
+        {
+          "topic": "Pricing model",
+          "traditional": "Open-ended hourly billing and retainers",
+          "supaflow": "Fixed project pricing agreed before work begins"
+        },
+        {
+          "topic": "Code & asset ownership",
+          "traditional": "Vendor lock-in for routine updates",
+          "supaflow": "100% custom code and Figma files handed to you"
+        },
+        {
+          "topic": "Conversion focus",
+          "traditional": "Templates that obscure product value",
+          "supaflow": "Clear SaaS hierarchy built for demos and trials"
+        }
+      ],
+      "featuredProjectIds": ["3", "1"],
+      "faqs": [
+        {
+          "question": "What ships in a 5-day SaaS website sprint?",
+          "answer": "You get conversion-focused positioning, bespoke UI design, responsive production code, analytics and SEO fundamentals, and full repository ownership within five days."
+        },
+        {
+          "question": "Do we own the Figma design files and source code?",
+          "answer": "Yes. Upon final delivery, 100% of custom design files, production code, and project assets belong to you with zero mandatory retainers."
+        },
+        {
+          "question": "Why custom React and Next.js instead of a generic template?",
+          "answer": "Custom code keeps your pages fast, flexible, and easy to scale into product demos, documentation, or web apps without rebuilding in 12 months."
+        },
+        {
+          "question": "How does fixed pricing work if we need extra pages or revisions?",
+          "answer": "We lock exact page scope and milestone pricing upfront on our 30-minute discovery call, with revision rounds built directly into Days 2 through 4."
+        }
+      ]
+    },
+    "custom-web-apps": {
+      "slug": "custom-web-apps",
+      "badge": "Custom Web Apps & Next.js",
+      "metaTitle": "Custom Web App & Next.js Development Agency | SupaFlow",
+      "metaDescription": "Custom React, Next.js, TypeScript, and Supabase web applications built for speed, scale, and 100% code ownership.",
+      "h1": "Custom React and Next.js web applications built to scale.",
+      "intro": "Need an interactive AI demo, customer portal, or MVP web application ahead of a launch or investor pitch? We engineer production TypeScript, React, Next.js, and Supabase web apps with clear upfront milestones and zero lock-in.",
+      "highlights": [
+        { "value": "Next.js + React", "label": "TypeScript, Tailwind CSS, Vercel, Supabase" },
+        { "value": "Clear Milestones", "label": "Fixed scope for 5-day MVPs or multi-week builds" },
+        { "value": "100% Repo Ownership", "label": "Clean codebase handed straight to your team" }
+      ],
+      "deliverablesHeading": "How we scope and ship custom web applications",
+      "deliverables": [
+        {
+          "day": "Scope 01",
+          "title": "5-Day MVP & Interactive Demo Builds",
+          "description": "Ideal for seed-stage launches and investor demos: core user flows, authentication, Supabase data layer, and responsive UI shipped in five days."
+        },
+        {
+          "day": "Scope 02",
+          "title": "Multi-Milestone SaaS Platforms",
+          "description": "Structured milestones for complex dashboards, API integrations, role permissions, and custom interactive workspaces without open-ended retainers."
+        },
+        {
+          "day": "Architecture",
+          "title": "Production-Grade Frontend & Backend Stack",
+          "description": "Built cleanly with TypeScript, React, Next.js, Tailwind CSS, Supabase, and Vercel so your internal engineers can extend every module immediately."
+        },
+        {
+          "day": "Handover",
+          "title": "QA, Analytics & 30-Day Warranty",
+          "description": "Tested across devices before launch, deployed to your cloud accounts, and backed by a 30-day bug-fix warranty."
+        }
+      ],
+      "comparisonHeading": "Built for teams that ship fast and own their stack",
+      "comparisonRows": [
+        {
+          "topic": "Engineering stack",
+          "traditional": "No-code workarounds or rigid CMS plugins",
+          "supaflow": "TypeScript, React, Next.js, Tailwind CSS, Supabase"
+        },
+        {
+          "topic": "Delivery speed",
+          "traditional": "12+ week quotes before shipping v1",
+          "supaflow": "5-day launch sprints or focused milestone releases"
+        },
+        {
+          "topic": "Code handover",
+          "traditional": "Proprietary agency tools and retainers",
+          "supaflow": "Full Git repository and infrastructure ownership"
+        },
+        {
+          "topic": "Post-launch support",
+          "traditional": "Paid maintenance locks for minor fixes",
+          "supaflow": "30-day bug-fix warranty with zero lock-in"
+        }
+      ],
+      "featuredProjectIds": ["3", "6"],
+      "faqs": [
+        {
+          "question": "Can you build an interactive web app or AI demo in five days?",
+          "answer": "Yes, for focused MVP scopes and launch demos—such as Nexus AI's motion-rich web app built in five days ahead of their seed round pitch. Larger SaaS builds are broken into clear fixed-scope milestones."
+        },
+        {
+          "question": "What technology stack do you build with?",
+          "answer": "We specialize in TypeScript, React, Next.js, Tailwind CSS, Supabase, and Vercel so your product launches fast and stays maintainable."
+        },
+        {
+          "question": "Will our engineering team be able to take over the codebase?",
+          "answer": "Yes. Everything is delivered cleanly in your own repository with 100% IP and source code ownership upon final payment."
+        },
+        {
+          "question": "What happens after the application goes live?",
+          "answer": "We connect analytics and SEO fundamentals before handover and back every build with a 30-day bug-fix warranty."
+        }
+      ]
+    }
   },
   "privacy": {
     "heading": "Privacy Policy",
