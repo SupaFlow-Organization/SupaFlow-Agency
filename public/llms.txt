@@ -5,6 +5,8 @@
 ## Core Pages
 
 - [Home](https://supaflow.in/): Overview of SupaFlow's 5-day launch sprint, services, process, and FAQ.
+- [SaaS & Startup Web Design](https://supaflow.in/services/saas-web-design): Fixed-scope 5-day website launch sprint for SaaS, B2B, and startup teams.
+- [Custom Web Apps & Next.js](https://supaflow.in/services/custom-web-apps): Custom TypeScript, React, Next.js, and Supabase web application development.
 - [Case Studies](https://supaflow.in/case-studies): Curated portfolio including ARC, Elevate, Nexus AI, Luma Studio, VERDAE, and Luckycharm.
 - [Book a Strategy Call](https://supaflow.in/book-a-call): Schedule a 30-minute launch discovery call.
 - [Privacy Policy](https://supaflow.in/privacy): Data handling, security, and privacy practices.
@@ -12,7 +14,7 @@
 
 ## Key Facts
 
-- **Model:** Fixed-scope 5-day launch sprint (Day 1 Strategy, Days 2–3 Design, Day 4 Build, Day 5 Launch).
+- **Model:** Fixed-scope 5-day launch sprint (Day 1 Strategy, Day 2 Design, Days 3–4 Build, Day 5 Launch).
 - **Ownership:** 100% custom source code and design asset ownership; zero platform lock-in or mandatory retainers.
 - **Tech Stack:** React, Next.js, TypeScript, Tailwind CSS, Vercel, and Supabase.
 - **Profiles:** [LinkedIn](https://www.linkedin.com/in/supaflow-477a72419/), [Instagram](https://www.instagram.com/supaflow.agency/), [X](https://x.com/SupaFlowagency)

@@ -78,7 +78,7 @@ export default function CaseStudies() {
                   transition={springTransition}
                 >
                   <Link
-                    to={`/case-studies/${project.id}`}
+                    to={`/case-studies/${project.slug}`}
                     onMouseEnter={() => prefetchImages(getCaseStudyImages(project.id))}
                   >
                     <TiltCard className="bento-card p-3 sm:p-4 pb-6 sm:pb-8 group cursor-pointer h-full flex flex-col justify-between">

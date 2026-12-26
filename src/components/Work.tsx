@@ -118,7 +118,7 @@ export default function Work() {
           <div className="lg:col-span-5">
             <TiltCard className="bento-card p-2.5 sm:p-3 pb-4">
               <Link
-                to={`/case-studies/${activeProject.id}`}
+                to={`/case-studies/${activeProject.slug}`}
                 onMouseEnter={() => prefetchImages(getCaseStudyImages(activeProject.id))}
                 className="block w-full aspect-[7/5] rounded-lg sm:rounded-xl overflow-hidden relative border border-black/5 group"
               >
@@ -159,7 +159,7 @@ export default function Work() {
                 </p>
 
                 <Link
-                  to={`/case-studies/${activeProject.id}`}
+                  to={`/case-studies/${activeProject.slug}`}
                   onMouseEnter={() => prefetchImages(getCaseStudyImages(activeProject.id))}
                   className="mt-1 inline-flex w-fit items-center gap-1 text-xs sm:text-sm font-semibold text-ink hover:text-brand-pink transition-colors group"
                 >
@@ -238,7 +238,7 @@ export default function Work() {
                     </button>
 
                     <Link
-                      to={`/case-studies/${project.id}`}
+                      to={`/case-studies/${project.slug}`}
                       onMouseEnter={() => prefetchImages(getCaseStudyImages(project.id))}
                       aria-label={`Open ${project.title} case study`}
                       className={`group/btn relative z-10 shrink-0 size-9 rounded-full border flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink/50 ${

@@ -26,6 +26,7 @@ const AUDIENCE_LANES = [
 
 export default function CTA({ showGradient = false }: CTAProps) {
   const { cta, brand } = content;
+  const contactEmail = brand.email.replace(/^\/\/\s*/, '').trim().toLowerCase();
 
   return (
     <section
@@ -67,7 +68,7 @@ export default function CTA({ showGradient = false }: CTAProps) {
             <Magnetic strength={0.15}>
               <Button variant="secondary" className="ring-black/20 bg-white/80" asChild>
                 <a
-                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${brand.email}`}
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -79,7 +80,7 @@ export default function CTA({ showGradient = false }: CTAProps) {
           </div>
 
           <a
-            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${brand.email}`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block mt-8 font-mono text-[11px] text-gray-400 uppercase tracking-widest hover:text-ink transition-colors"
